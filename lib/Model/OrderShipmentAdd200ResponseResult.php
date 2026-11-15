@@ -58,7 +58,8 @@ class OrderShipmentAdd200ResponseResult implements ModelInterface, ArrayAccess, 
       * @var string[]
       */
     protected static $openAPITypes = [
-        'shipment_id' => 'string'
+        'shipment_id' => 'string',
+        'additional_fields' => 'object'
     ];
 
     /**
@@ -69,7 +70,8 @@ class OrderShipmentAdd200ResponseResult implements ModelInterface, ArrayAccess, 
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'shipment_id' => null
+        'shipment_id' => null,
+        'additional_fields' => null
     ];
 
     /**
@@ -78,7 +80,8 @@ class OrderShipmentAdd200ResponseResult implements ModelInterface, ArrayAccess, 
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'shipment_id' => false
+        'shipment_id' => false,
+        'additional_fields' => true
     ];
 
     /**
@@ -167,7 +170,8 @@ class OrderShipmentAdd200ResponseResult implements ModelInterface, ArrayAccess, 
      * @var string[]
      */
     protected static $attributeMap = [
-        'shipment_id' => 'shipment_id'
+        'shipment_id' => 'shipment_id',
+        'additional_fields' => 'additional_fields'
     ];
 
     /**
@@ -176,7 +180,8 @@ class OrderShipmentAdd200ResponseResult implements ModelInterface, ArrayAccess, 
      * @var string[]
      */
     protected static $setters = [
-        'shipment_id' => 'setShipmentId'
+        'shipment_id' => 'setShipmentId',
+        'additional_fields' => 'setAdditionalFields'
     ];
 
     /**
@@ -185,7 +190,8 @@ class OrderShipmentAdd200ResponseResult implements ModelInterface, ArrayAccess, 
      * @var string[]
      */
     protected static $getters = [
-        'shipment_id' => 'getShipmentId'
+        'shipment_id' => 'getShipmentId',
+        'additional_fields' => 'getAdditionalFields'
     ];
 
     /**
@@ -246,6 +252,7 @@ class OrderShipmentAdd200ResponseResult implements ModelInterface, ArrayAccess, 
     public function __construct(?array $data = null)
     {
         $this->setIfExists('shipment_id', $data ?? [], null);
+        $this->setIfExists('additional_fields', $data ?? [], null);
     }
 
     /**
@@ -313,6 +320,40 @@ class OrderShipmentAdd200ResponseResult implements ModelInterface, ArrayAccess, 
             throw new \InvalidArgumentException('non-nullable shipment_id cannot be null');
         }
         $this->container['shipment_id'] = $shipment_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets additional_fields
+     *
+     * @return object|null
+     */
+    public function getAdditionalFields()
+    {
+        return $this->container['additional_fields'];
+    }
+
+    /**
+     * Sets additional_fields
+     *
+     * @param object|null $additional_fields additional_fields
+     *
+     * @return self
+     */
+    public function setAdditionalFields($additional_fields)
+    {
+        if (is_null($additional_fields)) {
+            array_push($this->openAPINullablesSetToNull, 'additional_fields');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('additional_fields', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['additional_fields'] = $additional_fields;
 
         return $this;
     }

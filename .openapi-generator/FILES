@@ -185,6 +185,7 @@ docs/Model/ModelResponseOrderAbandonedList.md
 docs/Model/ModelResponseOrderCount.md
 docs/Model/ModelResponseOrderFinancialStatusList.md
 docs/Model/ModelResponseOrderFulfillmentStatusList.md
+docs/Model/ModelResponseOrderInvoiceList.md
 docs/Model/ModelResponseOrderList.md
 docs/Model/ModelResponseOrderPreestimateShippingList.md
 docs/Model/ModelResponseOrderShipmentEventList.md
@@ -232,7 +233,11 @@ docs/Model/OrderCalculateShippingRate.md
 docs/Model/OrderCalculateSubtotal.md
 docs/Model/OrderCalculateTax.md
 docs/Model/OrderInfo200Response.md
+docs/Model/OrderInvoice.md
 docs/Model/OrderInvoiceAdd.md
+docs/Model/OrderInvoiceComment.md
+docs/Model/OrderInvoiceItem.md
+docs/Model/OrderInvoiceTotals.md
 docs/Model/OrderItem.md
 docs/Model/OrderItemOption.md
 docs/Model/OrderPaymentMethod.md
@@ -420,6 +425,7 @@ docs/Model/ResponseOrderAbandonedListResult.md
 docs/Model/ResponseOrderCountResult.md
 docs/Model/ResponseOrderFinancialStatusListResult.md
 docs/Model/ResponseOrderFulfillmentStatusListResult.md
+docs/Model/ResponseOrderInvoiceListResult.md
 docs/Model/ResponseOrderListResult.md
 docs/Model/ResponseOrderPreestimateShippingListResult.md
 docs/Model/ResponseOrderShipmentEventListResult.md
@@ -661,6 +667,7 @@ lib/Model/ModelResponseOrderAbandonedList.php
 lib/Model/ModelResponseOrderCount.php
 lib/Model/ModelResponseOrderFinancialStatusList.php
 lib/Model/ModelResponseOrderFulfillmentStatusList.php
+lib/Model/ModelResponseOrderInvoiceList.php
 lib/Model/ModelResponseOrderList.php
 lib/Model/ModelResponseOrderPreestimateShippingList.php
 lib/Model/ModelResponseOrderShipmentEventList.php
@@ -708,7 +715,11 @@ lib/Model/OrderCalculateShippingRate.php
 lib/Model/OrderCalculateSubtotal.php
 lib/Model/OrderCalculateTax.php
 lib/Model/OrderInfo200Response.php
+lib/Model/OrderInvoice.php
 lib/Model/OrderInvoiceAdd.php
+lib/Model/OrderInvoiceComment.php
+lib/Model/OrderInvoiceItem.php
+lib/Model/OrderInvoiceTotals.php
 lib/Model/OrderItem.php
 lib/Model/OrderItemOption.php
 lib/Model/OrderPaymentMethod.php
@@ -896,6 +907,7 @@ lib/Model/ResponseOrderAbandonedListResult.php
 lib/Model/ResponseOrderCountResult.php
 lib/Model/ResponseOrderFinancialStatusListResult.php
 lib/Model/ResponseOrderFulfillmentStatusListResult.php
+lib/Model/ResponseOrderInvoiceListResult.php
 lib/Model/ResponseOrderListResult.php
 lib/Model/ResponseOrderPreestimateShippingListResult.php
 lib/Model/ResponseOrderShipmentEventListResult.php
@@ -1134,6 +1146,7 @@ test/Model/ModelResponseOrderAbandonedListTest.php
 test/Model/ModelResponseOrderCountTest.php
 test/Model/ModelResponseOrderFinancialStatusListTest.php
 test/Model/ModelResponseOrderFulfillmentStatusListTest.php
+test/Model/ModelResponseOrderInvoiceListTest.php
 test/Model/ModelResponseOrderListTest.php
 test/Model/ModelResponseOrderPreestimateShippingListTest.php
 test/Model/ModelResponseOrderShipmentEventListTest.php
@@ -1181,6 +1194,10 @@ test/Model/OrderCalculateTaxTest.php
 test/Model/OrderCalculateTest.php
 test/Model/OrderInfo200ResponseTest.php
 test/Model/OrderInvoiceAddTest.php
+test/Model/OrderInvoiceCommentTest.php
+test/Model/OrderInvoiceItemTest.php
+test/Model/OrderInvoiceTest.php
+test/Model/OrderInvoiceTotalsTest.php
 test/Model/OrderItemOptionTest.php
 test/Model/OrderItemTest.php
 test/Model/OrderPaymentMethodTest.php
@@ -1369,6 +1386,7 @@ test/Model/ResponseOrderAbandonedListResultTest.php
 test/Model/ResponseOrderCountResultTest.php
 test/Model/ResponseOrderFinancialStatusListResultTest.php
 test/Model/ResponseOrderFulfillmentStatusListResultTest.php
+test/Model/ResponseOrderInvoiceListResultTest.php
 test/Model/ResponseOrderListResultTest.php
 test/Model/ResponseOrderPreestimateShippingListResultTest.php
 test/Model/ResponseOrderShipmentEventListResultTest.php

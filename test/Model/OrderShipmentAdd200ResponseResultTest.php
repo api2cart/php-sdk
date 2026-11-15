@@ -88,4 +88,13 @@ class OrderShipmentAdd200ResponseResultTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "additional_fields"
+     */
+    public function testPropertyAdditionalFields()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

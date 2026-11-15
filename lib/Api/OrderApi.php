@@ -96,6 +96,9 @@ class OrderApi
         'orderInvoiceAdd' => [
             'application/json',
         ],
+        'orderInvoiceList' => [
+            'application/json',
+        ],
         'orderList' => [
             'application/json',
         ],
@@ -3353,6 +3356,454 @@ class OrderApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation orderInvoiceList
+     *
+     * order.invoice.list
+     *
+     * @param  int|null $count This parameter sets the entity amount that has to be retrieved. Max allowed count&#x3D;250 (optional, default to 10)
+     * @param  string|null $page_cursor Used to retrieve entities via cursor-based pagination (it can&#39;t be used with any other filtering parameter) (optional)
+     * @param  string|null $order_ids Retrieves invoices of the orders specified by order ids (optional)
+     * @param  string|null $ids Retrieves invoices specified by ids (optional)
+     * @param  string|null $store_id Retrieves invoices of the store specified by store id. The default store is taken when not specified (optional)
+     * @param  string|null $created_from Retrieve entities from their creation date (optional)
+     * @param  string|null $created_to Retrieve entities to their creation date (optional)
+     * @param  string|null $modified_from Retrieve entities from their modification date (optional)
+     * @param  string|null $modified_to Retrieve entities to their modification date (optional)
+     * @param  string|null $response_fields Set this parameter to choose which entity fields to retrieve. Use comma-separated field names in curly braces, nested to match the response structure, e.g. {result{product{id,name}}}. The wildcard * returns every field at a level: {*} gives the whole response, {result{product{*}}} all product fields. (optional, default to '{return_code,return_message,pagination,result}')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['orderInvoiceList'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \OpenAPI\Client\Model\ModelResponseOrderInvoiceList
+     */
+    public function orderInvoiceList($count = 10, $page_cursor = null, $order_ids = null, $ids = null, $store_id = null, $created_from = null, $created_to = null, $modified_from = null, $modified_to = null, $response_fields = '{return_code,return_message,pagination,result}', string $contentType = self::contentTypes['orderInvoiceList'][0])
+    {
+        list($response) = $this->orderInvoiceListWithHttpInfo($count, $page_cursor, $order_ids, $ids, $store_id, $created_from, $created_to, $modified_from, $modified_to, $response_fields, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation orderInvoiceListWithHttpInfo
+     *
+     * order.invoice.list
+     *
+     * @param  int|null $count This parameter sets the entity amount that has to be retrieved. Max allowed count&#x3D;250 (optional, default to 10)
+     * @param  string|null $page_cursor Used to retrieve entities via cursor-based pagination (it can&#39;t be used with any other filtering parameter) (optional)
+     * @param  string|null $order_ids Retrieves invoices of the orders specified by order ids (optional)
+     * @param  string|null $ids Retrieves invoices specified by ids (optional)
+     * @param  string|null $store_id Retrieves invoices of the store specified by store id. The default store is taken when not specified (optional)
+     * @param  string|null $created_from Retrieve entities from their creation date (optional)
+     * @param  string|null $created_to Retrieve entities to their creation date (optional)
+     * @param  string|null $modified_from Retrieve entities from their modification date (optional)
+     * @param  string|null $modified_to Retrieve entities to their modification date (optional)
+     * @param  string|null $response_fields Set this parameter to choose which entity fields to retrieve. Use comma-separated field names in curly braces, nested to match the response structure, e.g. {result{product{id,name}}}. The wildcard * returns every field at a level: {*} gives the whole response, {result{product{*}}} all product fields. (optional, default to '{return_code,return_message,pagination,result}')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['orderInvoiceList'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \OpenAPI\Client\Model\ModelResponseOrderInvoiceList, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function orderInvoiceListWithHttpInfo($count = 10, $page_cursor = null, $order_ids = null, $ids = null, $store_id = null, $created_from = null, $created_to = null, $modified_from = null, $modified_to = null, $response_fields = '{return_code,return_message,pagination,result}', string $contentType = self::contentTypes['orderInvoiceList'][0])
+    {
+        $request = $this->orderInvoiceListRequest($count, $page_cursor, $order_ids, $ids, $store_id, $created_from, $created_to, $modified_from, $modified_to, $response_fields, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    if ('\OpenAPI\Client\Model\ModelResponseOrderInvoiceList' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\OpenAPI\Client\Model\ModelResponseOrderInvoiceList' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\OpenAPI\Client\Model\ModelResponseOrderInvoiceList', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            $returnType = '\OpenAPI\Client\Model\ModelResponseOrderInvoiceList';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\ModelResponseOrderInvoiceList',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation orderInvoiceListAsync
+     *
+     * order.invoice.list
+     *
+     * @param  int|null $count This parameter sets the entity amount that has to be retrieved. Max allowed count&#x3D;250 (optional, default to 10)
+     * @param  string|null $page_cursor Used to retrieve entities via cursor-based pagination (it can&#39;t be used with any other filtering parameter) (optional)
+     * @param  string|null $order_ids Retrieves invoices of the orders specified by order ids (optional)
+     * @param  string|null $ids Retrieves invoices specified by ids (optional)
+     * @param  string|null $store_id Retrieves invoices of the store specified by store id. The default store is taken when not specified (optional)
+     * @param  string|null $created_from Retrieve entities from their creation date (optional)
+     * @param  string|null $created_to Retrieve entities to their creation date (optional)
+     * @param  string|null $modified_from Retrieve entities from their modification date (optional)
+     * @param  string|null $modified_to Retrieve entities to their modification date (optional)
+     * @param  string|null $response_fields Set this parameter to choose which entity fields to retrieve. Use comma-separated field names in curly braces, nested to match the response structure, e.g. {result{product{id,name}}}. The wildcard * returns every field at a level: {*} gives the whole response, {result{product{*}}} all product fields. (optional, default to '{return_code,return_message,pagination,result}')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['orderInvoiceList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function orderInvoiceListAsync($count = 10, $page_cursor = null, $order_ids = null, $ids = null, $store_id = null, $created_from = null, $created_to = null, $modified_from = null, $modified_to = null, $response_fields = '{return_code,return_message,pagination,result}', string $contentType = self::contentTypes['orderInvoiceList'][0])
+    {
+        return $this->orderInvoiceListAsyncWithHttpInfo($count, $page_cursor, $order_ids, $ids, $store_id, $created_from, $created_to, $modified_from, $modified_to, $response_fields, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation orderInvoiceListAsyncWithHttpInfo
+     *
+     * order.invoice.list
+     *
+     * @param  int|null $count This parameter sets the entity amount that has to be retrieved. Max allowed count&#x3D;250 (optional, default to 10)
+     * @param  string|null $page_cursor Used to retrieve entities via cursor-based pagination (it can&#39;t be used with any other filtering parameter) (optional)
+     * @param  string|null $order_ids Retrieves invoices of the orders specified by order ids (optional)
+     * @param  string|null $ids Retrieves invoices specified by ids (optional)
+     * @param  string|null $store_id Retrieves invoices of the store specified by store id. The default store is taken when not specified (optional)
+     * @param  string|null $created_from Retrieve entities from their creation date (optional)
+     * @param  string|null $created_to Retrieve entities to their creation date (optional)
+     * @param  string|null $modified_from Retrieve entities from their modification date (optional)
+     * @param  string|null $modified_to Retrieve entities to their modification date (optional)
+     * @param  string|null $response_fields Set this parameter to choose which entity fields to retrieve. Use comma-separated field names in curly braces, nested to match the response structure, e.g. {result{product{id,name}}}. The wildcard * returns every field at a level: {*} gives the whole response, {result{product{*}}} all product fields. (optional, default to '{return_code,return_message,pagination,result}')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['orderInvoiceList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function orderInvoiceListAsyncWithHttpInfo($count = 10, $page_cursor = null, $order_ids = null, $ids = null, $store_id = null, $created_from = null, $created_to = null, $modified_from = null, $modified_to = null, $response_fields = '{return_code,return_message,pagination,result}', string $contentType = self::contentTypes['orderInvoiceList'][0])
+    {
+        $returnType = '\OpenAPI\Client\Model\ModelResponseOrderInvoiceList';
+        $request = $this->orderInvoiceListRequest($count, $page_cursor, $order_ids, $ids, $store_id, $created_from, $created_to, $modified_from, $modified_to, $response_fields, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'orderInvoiceList'
+     *
+     * @param  int|null $count This parameter sets the entity amount that has to be retrieved. Max allowed count&#x3D;250 (optional, default to 10)
+     * @param  string|null $page_cursor Used to retrieve entities via cursor-based pagination (it can&#39;t be used with any other filtering parameter) (optional)
+     * @param  string|null $order_ids Retrieves invoices of the orders specified by order ids (optional)
+     * @param  string|null $ids Retrieves invoices specified by ids (optional)
+     * @param  string|null $store_id Retrieves invoices of the store specified by store id. The default store is taken when not specified (optional)
+     * @param  string|null $created_from Retrieve entities from their creation date (optional)
+     * @param  string|null $created_to Retrieve entities to their creation date (optional)
+     * @param  string|null $modified_from Retrieve entities from their modification date (optional)
+     * @param  string|null $modified_to Retrieve entities to their modification date (optional)
+     * @param  string|null $response_fields Set this parameter to choose which entity fields to retrieve. Use comma-separated field names in curly braces, nested to match the response structure, e.g. {result{product{id,name}}}. The wildcard * returns every field at a level: {*} gives the whole response, {result{product{*}}} all product fields. (optional, default to '{return_code,return_message,pagination,result}')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['orderInvoiceList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function orderInvoiceListRequest($count = 10, $page_cursor = null, $order_ids = null, $ids = null, $store_id = null, $created_from = null, $created_to = null, $modified_from = null, $modified_to = null, $response_fields = '{return_code,return_message,pagination,result}', string $contentType = self::contentTypes['orderInvoiceList'][0])
+    {
+
+
+
+
+
+
+
+
+
+
+
+
+        $resourcePath = '/order.invoice.list.json';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $count,
+            'count', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page_cursor,
+            'page_cursor', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $order_ids,
+            'order_ids', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $ids,
+            'ids', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $store_id,
+            'store_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $created_from,
+            'created_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $created_to,
+            'created_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $modified_from,
+            'modified_from', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $modified_to,
+            'modified_to', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $response_fields,
+            'response_fields', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('x-store-key');
+        if ($apiKey !== null) {
+            $headers['x-store-key'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('x-api-key');
+        if ($apiKey !== null) {
+            $headers['x-api-key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

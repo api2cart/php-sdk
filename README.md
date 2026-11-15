@@ -169,6 +169,7 @@ Class | Method | HTTP request | Description
 *OrderApi* | [**orderFulfillmentStatusList**](docs/Api/OrderApi.md#orderfulfillmentstatuslist) | **GET** /order.fulfillment_status.list.json | order.fulfillment_status.list
 *OrderApi* | [**orderInfo**](docs/Api/OrderApi.md#orderinfo) | **GET** /order.info.json | order.info
 *OrderApi* | [**orderInvoiceAdd**](docs/Api/OrderApi.md#orderinvoiceadd) | **POST** /order.invoice.add.json | order.invoice.add
+*OrderApi* | [**orderInvoiceList**](docs/Api/OrderApi.md#orderinvoicelist) | **GET** /order.invoice.list.json | order.invoice.list
 *OrderApi* | [**orderList**](docs/Api/OrderApi.md#orderlist) | **GET** /order.list.json | order.list
 *OrderApi* | [**orderPreestimateShippingList**](docs/Api/OrderApi.md#orderpreestimateshippinglist) | **POST** /order.preestimate_shipping.list.json | order.preestimate_shipping.list
 *OrderApi* | [**orderRefundAdd**](docs/Api/OrderApi.md#orderrefundadd) | **POST** /order.refund.add.json | order.refund.add
@@ -418,6 +419,7 @@ Class | Method | HTTP request | Description
 - [ModelResponseOrderCount](docs/Model/ModelResponseOrderCount.md)
 - [ModelResponseOrderFinancialStatusList](docs/Model/ModelResponseOrderFinancialStatusList.md)
 - [ModelResponseOrderFulfillmentStatusList](docs/Model/ModelResponseOrderFulfillmentStatusList.md)
+- [ModelResponseOrderInvoiceList](docs/Model/ModelResponseOrderInvoiceList.md)
 - [ModelResponseOrderList](docs/Model/ModelResponseOrderList.md)
 - [ModelResponseOrderPreestimateShippingList](docs/Model/ModelResponseOrderPreestimateShippingList.md)
 - [ModelResponseOrderShipmentEventList](docs/Model/ModelResponseOrderShipmentEventList.md)
@@ -465,7 +467,11 @@ Class | Method | HTTP request | Description
 - [OrderCalculateSubtotal](docs/Model/OrderCalculateSubtotal.md)
 - [OrderCalculateTax](docs/Model/OrderCalculateTax.md)
 - [OrderInfo200Response](docs/Model/OrderInfo200Response.md)
+- [OrderInvoice](docs/Model/OrderInvoice.md)
 - [OrderInvoiceAdd](docs/Model/OrderInvoiceAdd.md)
+- [OrderInvoiceComment](docs/Model/OrderInvoiceComment.md)
+- [OrderInvoiceItem](docs/Model/OrderInvoiceItem.md)
+- [OrderInvoiceTotals](docs/Model/OrderInvoiceTotals.md)
 - [OrderItem](docs/Model/OrderItem.md)
 - [OrderItemOption](docs/Model/OrderItemOption.md)
 - [OrderPaymentMethod](docs/Model/OrderPaymentMethod.md)
@@ -653,6 +659,7 @@ Class | Method | HTTP request | Description
 - [ResponseOrderCountResult](docs/Model/ResponseOrderCountResult.md)
 - [ResponseOrderFinancialStatusListResult](docs/Model/ResponseOrderFinancialStatusListResult.md)
 - [ResponseOrderFulfillmentStatusListResult](docs/Model/ResponseOrderFulfillmentStatusListResult.md)
+- [ResponseOrderInvoiceListResult](docs/Model/ResponseOrderInvoiceListResult.md)
 - [ResponseOrderListResult](docs/Model/ResponseOrderListResult.md)
 - [ResponseOrderPreestimateShippingListResult](docs/Model/ResponseOrderPreestimateShippingListResult.md)
 - [ResponseOrderShipmentEventListResult](docs/Model/ResponseOrderShipmentEventListResult.md)
