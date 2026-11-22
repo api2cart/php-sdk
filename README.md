@@ -469,6 +469,7 @@ Class | Method | HTTP request | Description
 - [OrderInfo200Response](docs/Model/OrderInfo200Response.md)
 - [OrderInvoice](docs/Model/OrderInvoice.md)
 - [OrderInvoiceAdd](docs/Model/OrderInvoiceAdd.md)
+- [OrderInvoiceAddItemsInner](docs/Model/OrderInvoiceAddItemsInner.md)
 - [OrderInvoiceComment](docs/Model/OrderInvoiceComment.md)
 - [OrderInvoiceItem](docs/Model/OrderInvoiceItem.md)
 - [OrderInvoiceTotals](docs/Model/OrderInvoiceTotals.md)

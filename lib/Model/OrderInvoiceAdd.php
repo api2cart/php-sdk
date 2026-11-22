@@ -59,8 +59,13 @@ class OrderInvoiceAdd implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPITypes = [
         'order_id' => 'string',
-        'shipment_id' => 'string',
         'store_id' => 'string',
+        'items' => '\OpenAPI\Client\Model\OrderInvoiceAddItemsInner[]',
+        'comment' => 'string',
+        'send_notifications' => 'bool',
+        'is_online' => 'bool',
+        'order_status' => 'string',
+        'shipment_id' => 'string',
         'number' => 'string',
         'document_type' => 'string',
         'transaction_id' => 'string',
@@ -80,8 +85,13 @@ class OrderInvoiceAdd implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPIFormats = [
         'order_id' => null,
-        'shipment_id' => null,
         'store_id' => null,
+        'items' => null,
+        'comment' => null,
+        'send_notifications' => null,
+        'is_online' => null,
+        'order_status' => null,
+        'shipment_id' => null,
         'number' => null,
         'document_type' => null,
         'transaction_id' => null,
@@ -99,8 +109,13 @@ class OrderInvoiceAdd implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static array $openAPINullables = [
         'order_id' => false,
-        'shipment_id' => false,
         'store_id' => false,
+        'items' => false,
+        'comment' => false,
+        'send_notifications' => false,
+        'is_online' => false,
+        'order_status' => false,
+        'shipment_id' => false,
         'number' => false,
         'document_type' => false,
         'transaction_id' => false,
@@ -198,8 +213,13 @@ class OrderInvoiceAdd implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'order_id' => 'order_id',
-        'shipment_id' => 'shipment_id',
         'store_id' => 'store_id',
+        'items' => 'items',
+        'comment' => 'comment',
+        'send_notifications' => 'send_notifications',
+        'is_online' => 'is_online',
+        'order_status' => 'order_status',
+        'shipment_id' => 'shipment_id',
         'number' => 'number',
         'document_type' => 'document_type',
         'transaction_id' => 'transaction_id',
@@ -217,8 +237,13 @@ class OrderInvoiceAdd implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'order_id' => 'setOrderId',
-        'shipment_id' => 'setShipmentId',
         'store_id' => 'setStoreId',
+        'items' => 'setItems',
+        'comment' => 'setComment',
+        'send_notifications' => 'setSendNotifications',
+        'is_online' => 'setIsOnline',
+        'order_status' => 'setOrderStatus',
+        'shipment_id' => 'setShipmentId',
         'number' => 'setNumber',
         'document_type' => 'setDocumentType',
         'transaction_id' => 'setTransactionId',
@@ -236,8 +261,13 @@ class OrderInvoiceAdd implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'order_id' => 'getOrderId',
-        'shipment_id' => 'getShipmentId',
         'store_id' => 'getStoreId',
+        'items' => 'getItems',
+        'comment' => 'getComment',
+        'send_notifications' => 'getSendNotifications',
+        'is_online' => 'getIsOnline',
+        'order_status' => 'getOrderStatus',
+        'shipment_id' => 'getShipmentId',
         'number' => 'getNumber',
         'document_type' => 'getDocumentType',
         'transaction_id' => 'getTransactionId',
@@ -306,8 +336,13 @@ class OrderInvoiceAdd implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(?array $data = null)
     {
         $this->setIfExists('order_id', $data ?? [], null);
-        $this->setIfExists('shipment_id', $data ?? [], null);
         $this->setIfExists('store_id', $data ?? [], null);
+        $this->setIfExists('items', $data ?? [], null);
+        $this->setIfExists('comment', $data ?? [], null);
+        $this->setIfExists('send_notifications', $data ?? [], false);
+        $this->setIfExists('is_online', $data ?? [], true);
+        $this->setIfExists('order_status', $data ?? [], null);
+        $this->setIfExists('shipment_id', $data ?? [], null);
         $this->setIfExists('number', $data ?? [], null);
         $this->setIfExists('document_type', $data ?? [], 'invoice');
         $this->setIfExists('transaction_id', $data ?? [], null);
@@ -345,9 +380,6 @@ class OrderInvoiceAdd implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if ($this->container['number'] === null) {
-            $invalidProperties[] = "'number' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -376,7 +408,7 @@ class OrderInvoiceAdd implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets order_id
      *
-     * @param string|null $order_id Defines the order the document is uploaded for
+     * @param string|null $order_id Defines the order to invoice
      *
      * @return self
      */
@@ -386,33 +418,6 @@ class OrderInvoiceAdd implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable order_id cannot be null');
         }
         $this->container['order_id'] = $order_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets shipment_id
-     *
-     * @return string|null
-     */
-    public function getShipmentId()
-    {
-        return $this->container['shipment_id'];
-    }
-
-    /**
-     * Sets shipment_id
-     *
-     * @param string|null $shipment_id Defines the shipment of the order the document is for. Required when the order was shipped in several shipments
-     *
-     * @return self
-     */
-    public function setShipmentId($shipment_id)
-    {
-        if (is_null($shipment_id)) {
-            throw new \InvalidArgumentException('non-nullable shipment_id cannot be null');
-        }
-        $this->container['shipment_id'] = $shipment_id;
 
         return $this;
     }
@@ -445,9 +450,171 @@ class OrderInvoiceAdd implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets items
+     *
+     * @return \OpenAPI\Client\Model\OrderInvoiceAddItemsInner[]|null
+     */
+    public function getItems()
+    {
+        return $this->container['items'];
+    }
+
+    /**
+     * Sets items
+     *
+     * @param \OpenAPI\Client\Model\OrderInvoiceAddItemsInner[]|null $items Defines the items of the order to invoice and their quantities. Everything not invoiced yet is invoiced when not specified
+     *
+     * @return self
+     */
+    public function setItems($items)
+    {
+        if (is_null($items)) {
+            throw new \InvalidArgumentException('non-nullable items cannot be null');
+        }
+        $this->container['items'] = $items;
+
+        return $this;
+    }
+
+    /**
+     * Gets comment
+     *
+     * @return string|null
+     */
+    public function getComment()
+    {
+        return $this->container['comment'];
+    }
+
+    /**
+     * Sets comment
+     *
+     * @param string|null $comment Defines the comment of the invoice
+     *
+     * @return self
+     */
+    public function setComment($comment)
+    {
+        if (is_null($comment)) {
+            throw new \InvalidArgumentException('non-nullable comment cannot be null');
+        }
+        $this->container['comment'] = $comment;
+
+        return $this;
+    }
+
+    /**
+     * Gets send_notifications
+     *
+     * @return bool|null
+     */
+    public function getSendNotifications()
+    {
+        return $this->container['send_notifications'];
+    }
+
+    /**
+     * Sets send_notifications
+     *
+     * @param bool|null $send_notifications Send the invoice to the customer by email
+     *
+     * @return self
+     */
+    public function setSendNotifications($send_notifications)
+    {
+        if (is_null($send_notifications)) {
+            throw new \InvalidArgumentException('non-nullable send_notifications cannot be null');
+        }
+        $this->container['send_notifications'] = $send_notifications;
+
+        return $this;
+    }
+
+    /**
+     * Gets is_online
+     *
+     * @return bool|null
+     */
+    public function getIsOnline()
+    {
+        return $this->container['is_online'];
+    }
+
+    /**
+     * Sets is_online
+     *
+     * @param bool|null $is_online Defines whether the invoice captures the payment online, through the payment method, when the method supports it. The payment is captured offline when false
+     *
+     * @return self
+     */
+    public function setIsOnline($is_online)
+    {
+        if (is_null($is_online)) {
+            throw new \InvalidArgumentException('non-nullable is_online cannot be null');
+        }
+        $this->container['is_online'] = $is_online;
+
+        return $this;
+    }
+
+    /**
+     * Gets order_status
+     *
+     * @return string|null
+     */
+    public function getOrderStatus()
+    {
+        return $this->container['order_status'];
+    }
+
+    /**
+     * Sets order_status
+     *
+     * @param string|null $order_status Defines the order status that creates the invoice. Only a status that creates an invoice is accepted. The status of an accepted payment is taken when not specified
+     *
+     * @return self
+     */
+    public function setOrderStatus($order_status)
+    {
+        if (is_null($order_status)) {
+            throw new \InvalidArgumentException('non-nullable order_status cannot be null');
+        }
+        $this->container['order_status'] = $order_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets shipment_id
+     *
+     * @return string|null
+     */
+    public function getShipmentId()
+    {
+        return $this->container['shipment_id'];
+    }
+
+    /**
+     * Sets shipment_id
+     *
+     * @param string|null $shipment_id Defines the shipment of the order the document is for. Required when the order was shipped in several shipments
+     *
+     * @return self
+     */
+    public function setShipmentId($shipment_id)
+    {
+        if (is_null($shipment_id)) {
+            throw new \InvalidArgumentException('non-nullable shipment_id cannot be null');
+        }
+        $this->container['shipment_id'] = $shipment_id;
+
+        return $this;
+    }
+
+    /**
      * Gets number
      *
-     * @return string
+     * @return string|null
      */
     public function getNumber()
     {
@@ -457,7 +624,7 @@ class OrderInvoiceAdd implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets number
      *
-     * @param string $number Defines the number of the invoice or credit note as printed on the document
+     * @param string|null $number Defines the number of the invoice or credit note as printed on the document
      *
      * @return self
      */

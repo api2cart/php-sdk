@@ -157,6 +157,7 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'marketplace_item_properties' => 'string',
         'manufacturer_ids' => 'string',
         'responsible_person_ids' => 'string',
+        'economic_operator_id' => 'string',
         'idempotency_key' => 'string'
     ];
 
@@ -267,6 +268,7 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'marketplace_item_properties' => null,
         'manufacturer_ids' => null,
         'responsible_person_ids' => null,
+        'economic_operator_id' => null,
         'idempotency_key' => null
     ];
 
@@ -375,6 +377,7 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'marketplace_item_properties' => false,
         'manufacturer_ids' => false,
         'responsible_person_ids' => false,
+        'economic_operator_id' => false,
         'idempotency_key' => false
     ];
 
@@ -563,6 +566,7 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'marketplace_item_properties' => 'marketplace_item_properties',
         'manufacturer_ids' => 'manufacturer_ids',
         'responsible_person_ids' => 'responsible_person_ids',
+        'economic_operator_id' => 'economic_operator_id',
         'idempotency_key' => 'idempotency_key'
     ];
 
@@ -671,6 +675,7 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'marketplace_item_properties' => 'setMarketplaceItemProperties',
         'manufacturer_ids' => 'setManufacturerIds',
         'responsible_person_ids' => 'setResponsiblePersonIds',
+        'economic_operator_id' => 'setEconomicOperatorId',
         'idempotency_key' => 'setIdempotencyKey'
     ];
 
@@ -779,6 +784,7 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'marketplace_item_properties' => 'getMarketplaceItemProperties',
         'manufacturer_ids' => 'getManufacturerIds',
         'responsible_person_ids' => 'getResponsiblePersonIds',
+        'economic_operator_id' => 'getEconomicOperatorId',
         'idempotency_key' => 'getIdempotencyKey'
     ];
 
@@ -938,6 +944,7 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('marketplace_item_properties', $data ?? [], null);
         $this->setIfExists('manufacturer_ids', $data ?? [], null);
         $this->setIfExists('responsible_person_ids', $data ?? [], null);
+        $this->setIfExists('economic_operator_id', $data ?? [], null);
         $this->setIfExists('idempotency_key', $data ?? [], null);
     }
 
@@ -3667,6 +3674,33 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable responsible_person_ids cannot be null');
         }
         $this->container['responsible_person_ids'] = $responsible_person_ids;
+
+        return $this;
+    }
+
+    /**
+     * Gets economic_operator_id
+     *
+     * @return string|null
+     */
+    public function getEconomicOperatorId()
+    {
+        return $this->container['economic_operator_id'];
+    }
+
+    /**
+     * Sets economic_operator_id
+     *
+     * @param string|null $economic_operator_id The ID of the economic operator (the manufacturer, importer or another party responsible for the product in the EU) to link to the offer: the `id` field of an item in additional_fields.economic_operators, which the cart.info method returns when called with api_version 1.1 or higher and additional_fields in params. If omitted, the economic operator linked to the offer is not changed. If the passed economic operator does not have the VALID status, it is linked anyway and the response contains a warning.
+     *
+     * @return self
+     */
+    public function setEconomicOperatorId($economic_operator_id)
+    {
+        if (is_null($economic_operator_id)) {
+            throw new \InvalidArgumentException('non-nullable economic_operator_id cannot be null');
+        }
+        $this->container['economic_operator_id'] = $economic_operator_id;
 
         return $this;
     }

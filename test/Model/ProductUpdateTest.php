@@ -972,6 +972,15 @@ class ProductUpdateTest extends TestCase
     }
 
     /**
+     * Test attribute "economic_operator_id"
+     */
+    public function testPropertyEconomicOperatorId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "idempotency_key"
      */
     public function testPropertyIdempotencyKey()

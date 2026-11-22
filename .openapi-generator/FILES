@@ -235,6 +235,7 @@ docs/Model/OrderCalculateTax.md
 docs/Model/OrderInfo200Response.md
 docs/Model/OrderInvoice.md
 docs/Model/OrderInvoiceAdd.md
+docs/Model/OrderInvoiceAddItemsInner.md
 docs/Model/OrderInvoiceComment.md
 docs/Model/OrderInvoiceItem.md
 docs/Model/OrderInvoiceTotals.md
@@ -717,6 +718,7 @@ lib/Model/OrderCalculateTax.php
 lib/Model/OrderInfo200Response.php
 lib/Model/OrderInvoice.php
 lib/Model/OrderInvoiceAdd.php
+lib/Model/OrderInvoiceAddItemsInner.php
 lib/Model/OrderInvoiceComment.php
 lib/Model/OrderInvoiceItem.php
 lib/Model/OrderInvoiceTotals.php
@@ -1193,6 +1195,7 @@ test/Model/OrderCalculateSubtotalTest.php
 test/Model/OrderCalculateTaxTest.php
 test/Model/OrderCalculateTest.php
 test/Model/OrderInfo200ResponseTest.php
+test/Model/OrderInvoiceAddItemsInnerTest.php
 test/Model/OrderInvoiceAddTest.php
 test/Model/OrderInvoiceCommentTest.php
 test/Model/OrderInvoiceItemTest.php

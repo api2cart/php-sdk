@@ -1134,6 +1134,15 @@ class ProductAddTest extends TestCase
     }
 
     /**
+     * Test attribute "economic_operator_id"
+     */
+    public function testPropertyEconomicOperatorId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "clear_cache"
      */
     public function testPropertyClearCache()

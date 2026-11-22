@@ -175,6 +175,7 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         'best_offer' => '\OpenAPI\Client\Model\ProductAddBestOffer',
         'production_partner_ids' => 'string',
         'marketplace_item_properties' => 'string',
+        'economic_operator_id' => 'string',
         'clear_cache' => 'bool',
         'viewed_count' => 'int',
         'ordered_count' => 'int',
@@ -313,6 +314,7 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         'best_offer' => null,
         'production_partner_ids' => null,
         'marketplace_item_properties' => null,
+        'economic_operator_id' => null,
         'clear_cache' => null,
         'viewed_count' => null,
         'ordered_count' => null,
@@ -449,6 +451,7 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         'best_offer' => false,
         'production_partner_ids' => false,
         'marketplace_item_properties' => false,
+        'economic_operator_id' => false,
         'clear_cache' => false,
         'viewed_count' => false,
         'ordered_count' => false,
@@ -665,6 +668,7 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         'best_offer' => 'best_offer',
         'production_partner_ids' => 'production_partner_ids',
         'marketplace_item_properties' => 'marketplace_item_properties',
+        'economic_operator_id' => 'economic_operator_id',
         'clear_cache' => 'clear_cache',
         'viewed_count' => 'viewed_count',
         'ordered_count' => 'ordered_count',
@@ -801,6 +805,7 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         'best_offer' => 'setBestOffer',
         'production_partner_ids' => 'setProductionPartnerIds',
         'marketplace_item_properties' => 'setMarketplaceItemProperties',
+        'economic_operator_id' => 'setEconomicOperatorId',
         'clear_cache' => 'setClearCache',
         'viewed_count' => 'setViewedCount',
         'ordered_count' => 'setOrderedCount',
@@ -937,6 +942,7 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         'best_offer' => 'getBestOffer',
         'production_partner_ids' => 'getProductionPartnerIds',
         'marketplace_item_properties' => 'getMarketplaceItemProperties',
+        'economic_operator_id' => 'getEconomicOperatorId',
         'clear_cache' => 'getClearCache',
         'viewed_count' => 'getViewedCount',
         'ordered_count' => 'getOrderedCount',
@@ -1124,6 +1130,7 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('best_offer', $data ?? [], null);
         $this->setIfExists('production_partner_ids', $data ?? [], null);
         $this->setIfExists('marketplace_item_properties', $data ?? [], null);
+        $this->setIfExists('economic_operator_id', $data ?? [], null);
         $this->setIfExists('clear_cache', $data ?? [], true);
         $this->setIfExists('viewed_count', $data ?? [], 0);
         $this->setIfExists('ordered_count', $data ?? [], 0);
@@ -4354,6 +4361,33 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable marketplace_item_properties cannot be null');
         }
         $this->container['marketplace_item_properties'] = $marketplace_item_properties;
+
+        return $this;
+    }
+
+    /**
+     * Gets economic_operator_id
+     *
+     * @return string|null
+     */
+    public function getEconomicOperatorId()
+    {
+        return $this->container['economic_operator_id'];
+    }
+
+    /**
+     * Sets economic_operator_id
+     *
+     * @param string|null $economic_operator_id The ID of the economic operator (the manufacturer, importer or another party responsible for the product in the EU) to link to the offer: the `id` field of an item in additional_fields.economic_operators, which the cart.info method returns when called with api_version 1.1 or higher and additional_fields in params. If omitted, the first economic operator with the VALID status is linked, in the order the store returns them, so pass the ID explicitly when there are several economic operators. If there is none, the offer is created without an economic operator and the response contains a warning. If the passed economic operator does not have the VALID status, it is linked anyway and the response contains a warning.
+     *
+     * @return self
+     */
+    public function setEconomicOperatorId($economic_operator_id)
+    {
+        if (is_null($economic_operator_id)) {
+            throw new \InvalidArgumentException('non-nullable economic_operator_id cannot be null');
+        }
+        $this->container['economic_operator_id'] = $economic_operator_id;
 
         return $this;
     }

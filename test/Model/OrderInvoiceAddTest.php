@@ -90,18 +90,63 @@ class OrderInvoiceAddTest extends TestCase
     }
 
     /**
-     * Test attribute "shipment_id"
+     * Test attribute "store_id"
      */
-    public function testPropertyShipmentId()
+    public function testPropertyStoreId()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test attribute "store_id"
+     * Test attribute "items"
      */
-    public function testPropertyStoreId()
+    public function testPropertyItems()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "comment"
+     */
+    public function testPropertyComment()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "send_notifications"
+     */
+    public function testPropertySendNotifications()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "is_online"
+     */
+    public function testPropertyIsOnline()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "order_status"
+     */
+    public function testPropertyOrderStatus()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "shipment_id"
+     */
+    public function testPropertyShipmentId()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

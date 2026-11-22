@@ -365,7 +365,7 @@ $scapi_client_id = b941ec85-v6b2-1dw8-9fe2-98e1d6eec7b1; // string | Salesforce 
 $scapi_client_secret = testpassword; // string | Salesforce Commerce API Client Secret
 $scapi_organization_id = f_ecom_xxxx_001; // string | Salesforce Commerce Organization ID
 $scapi_short_code = zs5ksm25; // string | Salesforce Commerce Short Code
-$scapi_scopes = sfcc.catalogs,sfcc.orders,sfcc.products; // string | Salesforce Commerce API Scopes
+$scapi_scopes = sfcc.catalogs,sfcc.sites,sfcc.orders,sfcc.products; // string | Salesforce Commerce API Scopes
 $idempotency_key = 098f6bcd4621d373cade4e832627b4f6; // string | A unique identifier associated with a specific request. Repeated requests with the same <strong>idempotency_key</strong> return a cached response without re-executing the business logic. <strong>Please note that the cache lifetime is 15 minutes.</strong>
 
 try {

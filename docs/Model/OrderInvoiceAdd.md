@@ -4,10 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**order_id** | **string** | Defines the order the document is uploaded for | [optional]
-**shipment_id** | **string** | Defines the shipment of the order the document is for. Required when the order was shipped in several shipments | [optional]
+**order_id** | **string** | Defines the order to invoice | [optional]
 **store_id** | **string** | Defines the store of the order. The store of the order is taken when not specified | [optional]
-**number** | **string** | Defines the number of the invoice or credit note as printed on the document |
+**items** | [**\OpenAPI\Client\Model\OrderInvoiceAddItemsInner[]**](OrderInvoiceAddItemsInner.md) | Defines the items of the order to invoice and their quantities. Everything not invoiced yet is invoiced when not specified | [optional]
+**comment** | **string** | Defines the comment of the invoice | [optional]
+**send_notifications** | **bool** | Send the invoice to the customer by email | [optional] [default to false]
+**is_online** | **bool** | Defines whether the invoice captures the payment online, through the payment method, when the method supports it. The payment is captured offline when false | [optional] [default to true]
+**order_status** | **string** | Defines the order status that creates the invoice. Only a status that creates an invoice is accepted. The status of an accepted payment is taken when not specified | [optional]
+**shipment_id** | **string** | Defines the shipment of the order the document is for. Required when the order was shipped in several shipments | [optional]
+**number** | **string** | Defines the number of the invoice or credit note as printed on the document | [optional]
 **document_type** | **string** | Defines whether the document is an invoice or a credit note for a refund or return | [optional] [default to 'invoice']
 **transaction_id** | **string** | Defines the refund or return transaction the credit note is issued for. Required when document_type is credit_note | [optional]
 **total_price** | **float** | Defines the total amount of the document, VAT included. When specified, it must match the total the store calculated for the order or shipment. For sellers with VAT Calculation Service Option 2 Amazon requires both total_price and tax_price, otherwise it rejects the feed after processing | [optional]
