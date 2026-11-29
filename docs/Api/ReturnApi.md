@@ -119,7 +119,7 @@ $created_from = 2010-07-29 13:45:52; // string | Retrieve entities from their cr
 $created_to = 2100-08-29 13:45:52; // string | Retrieve entities to their creation date
 $modified_from = 2010-07-29 13:45:52; // string | Retrieve entities from their modification date
 $modified_to = 2100-08-29 13:45:52; // string | Retrieve entities to their modification date
-$report_request_id = 105245017661; // string | Report request id
+$report_request_id = 019bbcbc-1a21-77c9-9de6-0726d1379c91fff; // string | Report request id
 $disable_report_cache = false; // bool | Disable report cache for current request
 
 try {
@@ -290,7 +290,7 @@ $modified_to = 2100-08-29 13:45:52; // string | Retrieve entities to their modif
 $response_fields = {return_code,return_message,pagination,result}; // string | Set this parameter to choose which entity fields to retrieve. Use comma-separated field names in curly braces, nested to match the response structure, e.g. {result{product{id,name}}}. The wildcard * returns every field at a level: {*} gives the whole response, {result{product{*}}} all product fields.
 $params = id,order_products; // string | Important! Parameter deprecated, use response_fields instead. Set this parameter in order to choose which entity fields you want to retrieve
 $exclude = id,order_id; // string | Important! Parameter deprecated, use response_fields instead. Set this parameter in order to choose which entity fields you want to ignore. Works only if parameter `params` equal force_all
-$report_request_id = 105245017661; // string | Report request id
+$report_request_id = 019bbcbc-1a21-77c9-9de6-0726d1379c91fff; // string | Report request id
 $disable_report_cache = false; // bool | Disable report cache for current request
 
 try {

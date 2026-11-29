@@ -301,7 +301,7 @@ $modified_to = 2100-08-29 13:45:52; // string | Retrieve entities to their modif
 $product_type = BICYCLE; // string | A categorization for the product
 $find_value = Demo category 1; // string | Entity search that is specified by some value
 $find_where = email; // string | Counts categories that are searched specified by field
-$report_request_id = 105245017661; // string | Report request id
+$report_request_id = 019bbcbc-1a21-77c9-9de6-0726d1379c91fff; // string | Report request id
 $disable_report_cache = false; // bool | Disable report cache for current request
 
 try {
@@ -757,7 +757,7 @@ $schema_type = LISTING; // string | The name of the requirements set for the pro
 $response_fields = {result{id,name,parent_id,modified_at{value},images}}; // string | Set this parameter to choose which entity fields to retrieve. Use comma-separated field names in curly braces, nested to match the response structure, e.g. {result{product{id,name}}}. The wildcard * returns every field at a level: {*} gives the whole response, {result{product{*}}} all product fields.
 $params = id,parent_id,name; // string | Important! Parameter deprecated, use response_fields instead. Set this parameter in order to choose which entity fields you want to retrieve
 $exclude = id,parent_id,name; // string | Important! Parameter deprecated, use response_fields instead. Set this parameter in order to choose which entity fields you want to ignore. Works only if parameter `params` equal force_all
-$report_request_id = 105245017661; // string | Report request id
+$report_request_id = 019bbcbc-1a21-77c9-9de6-0726d1379c91fff; // string | Report request id
 $disable_report_cache = false; // bool | Disable report cache for current request
 $use_latest_api_version = true; // bool | Use the latest platform API version
 
@@ -852,7 +852,7 @@ $find_where = name; // string | Category search that is specified by field
 $response_fields = {result{categories_count,category{id,parent_id,modified_at{value},images}}}; // string | Set this parameter to choose which entity fields to retrieve. Use comma-separated field names in curly braces, nested to match the response structure, e.g. {result{product{id,name}}}. The wildcard * returns every field at a level: {*} gives the whole response, {result{product{*}}} all product fields.
 $params = id,parent_id,name; // string | Important! Parameter deprecated, use response_fields instead. Set this parameter in order to choose which entity fields you want to retrieve
 $exclude = id,parent_id,name; // string | Important! Parameter deprecated, use response_fields instead. Set this parameter in order to choose which entity fields you want to ignore. Works only if parameter `params` equal force_all
-$report_request_id = 105245017661; // string | Report request id
+$report_request_id = 019bbcbc-1a21-77c9-9de6-0726d1379c91fff; // string | Report request id
 $disable_report_cache = false; // bool | Disable report cache for current request
 $disable_cache = false; // bool | Disable cache for current request
 $use_latest_api_version = true; // bool | Use the latest platform API version
