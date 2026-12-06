@@ -73,6 +73,7 @@ class ProductVariantUpdateBatchPayloadInner implements ModelInterface, ArrayAcce
         'special_price' => 'float',
         'cost_price' => 'float',
         'retail_price' => 'float',
+        'old_price' => 'float',
         'advanced_prices' => '\OpenAPI\Client\Model\ProductUpdateBatchPayloadInnerAdvancedPricesInner[]',
         'quantity' => 'float',
         'reserve_quantity' => 'float',
@@ -131,6 +132,7 @@ class ProductVariantUpdateBatchPayloadInner implements ModelInterface, ArrayAcce
         'special_price' => null,
         'cost_price' => null,
         'retail_price' => null,
+        'old_price' => null,
         'advanced_prices' => null,
         'quantity' => null,
         'reserve_quantity' => null,
@@ -187,6 +189,7 @@ class ProductVariantUpdateBatchPayloadInner implements ModelInterface, ArrayAcce
         'special_price' => false,
         'cost_price' => false,
         'retail_price' => false,
+        'old_price' => false,
         'advanced_prices' => false,
         'quantity' => false,
         'reserve_quantity' => false,
@@ -323,6 +326,7 @@ class ProductVariantUpdateBatchPayloadInner implements ModelInterface, ArrayAcce
         'special_price' => 'special_price',
         'cost_price' => 'cost_price',
         'retail_price' => 'retail_price',
+        'old_price' => 'old_price',
         'advanced_prices' => 'advanced_prices',
         'quantity' => 'quantity',
         'reserve_quantity' => 'reserve_quantity',
@@ -379,6 +383,7 @@ class ProductVariantUpdateBatchPayloadInner implements ModelInterface, ArrayAcce
         'special_price' => 'setSpecialPrice',
         'cost_price' => 'setCostPrice',
         'retail_price' => 'setRetailPrice',
+        'old_price' => 'setOldPrice',
         'advanced_prices' => 'setAdvancedPrices',
         'quantity' => 'setQuantity',
         'reserve_quantity' => 'setReserveQuantity',
@@ -435,6 +440,7 @@ class ProductVariantUpdateBatchPayloadInner implements ModelInterface, ArrayAcce
         'special_price' => 'getSpecialPrice',
         'cost_price' => 'getCostPrice',
         'retail_price' => 'getRetailPrice',
+        'old_price' => 'getOldPrice',
         'advanced_prices' => 'getAdvancedPrices',
         'quantity' => 'getQuantity',
         'reserve_quantity' => 'getReserveQuantity',
@@ -542,6 +548,7 @@ class ProductVariantUpdateBatchPayloadInner implements ModelInterface, ArrayAcce
         $this->setIfExists('special_price', $data ?? [], null);
         $this->setIfExists('cost_price', $data ?? [], null);
         $this->setIfExists('retail_price', $data ?? [], null);
+        $this->setIfExists('old_price', $data ?? [], null);
         $this->setIfExists('advanced_prices', $data ?? [], null);
         $this->setIfExists('quantity', $data ?? [], null);
         $this->setIfExists('reserve_quantity', $data ?? [], null);
@@ -1042,6 +1049,33 @@ class ProductVariantUpdateBatchPayloadInner implements ModelInterface, ArrayAcce
             throw new \InvalidArgumentException('non-nullable retail_price cannot be null');
         }
         $this->container['retail_price'] = $retail_price;
+
+        return $this;
+    }
+
+    /**
+     * Gets old_price
+     *
+     * @return float|null
+     */
+    public function getOldPrice()
+    {
+        return $this->container['old_price'];
+    }
+
+    /**
+     * Sets old_price
+     *
+     * @param float|null $old_price old_price
+     *
+     * @return self
+     */
+    public function setOldPrice($old_price)
+    {
+        if (is_null($old_price)) {
+            throw new \InvalidArgumentException('non-nullable old_price cannot be null');
+        }
+        $this->container['old_price'] = $old_price;
 
         return $this;
     }

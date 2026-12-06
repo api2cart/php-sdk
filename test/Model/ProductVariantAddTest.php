@@ -279,6 +279,15 @@ class ProductVariantAddTest extends TestCase
     }
 
     /**
+     * Test attribute "advanced_prices"
+     */
+    public function testPropertyAdvancedPrices()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "measure_unit"
      */
     public function testPropertyMeasureUnit()
@@ -345,6 +354,24 @@ class ProductVariantAddTest extends TestCase
      * Test attribute "manage_stock"
      */
     public function testPropertyManageStock()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "min_order_quantity"
+     */
+    public function testPropertyMinOrderQuantity()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "max_order_quantity"
+     */
+    public function testPropertyMaxOrderQuantity()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

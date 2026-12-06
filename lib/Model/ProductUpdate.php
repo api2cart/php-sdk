@@ -74,6 +74,7 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'fixed_cost_shipping_price' => 'float',
         'retail_price' => 'float',
         'tier_prices' => '\OpenAPI\Client\Model\ProductAddTierPricesInner[]',
+        'advanced_prices' => '\OpenAPI\Client\Model\ProductAddAdvancedPricesInner[]',
         'reserve_price' => 'float',
         'buyitnow_price' => 'float',
         'taxable' => 'bool',
@@ -158,6 +159,10 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'manufacturer_ids' => 'string',
         'responsible_person_ids' => 'string',
         'economic_operator_id' => 'string',
+        'gpsr_manufacturer_type' => 'string',
+        'gpsr_responsible_person_type' => 'string',
+        'gpsr_serial_number' => 'string',
+        'gpsr_safety_warnings' => 'string',
         'idempotency_key' => 'string'
     ];
 
@@ -185,6 +190,7 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'fixed_cost_shipping_price' => null,
         'retail_price' => null,
         'tier_prices' => null,
+        'advanced_prices' => null,
         'reserve_price' => null,
         'buyitnow_price' => null,
         'taxable' => null,
@@ -269,6 +275,10 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'manufacturer_ids' => null,
         'responsible_person_ids' => null,
         'economic_operator_id' => null,
+        'gpsr_manufacturer_type' => null,
+        'gpsr_responsible_person_type' => null,
+        'gpsr_serial_number' => null,
+        'gpsr_safety_warnings' => null,
         'idempotency_key' => null
     ];
 
@@ -294,6 +304,7 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'fixed_cost_shipping_price' => false,
         'retail_price' => false,
         'tier_prices' => false,
+        'advanced_prices' => false,
         'reserve_price' => false,
         'buyitnow_price' => false,
         'taxable' => false,
@@ -378,6 +389,10 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'manufacturer_ids' => false,
         'responsible_person_ids' => false,
         'economic_operator_id' => false,
+        'gpsr_manufacturer_type' => false,
+        'gpsr_responsible_person_type' => false,
+        'gpsr_serial_number' => false,
+        'gpsr_safety_warnings' => false,
         'idempotency_key' => false
     ];
 
@@ -483,6 +498,7 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'fixed_cost_shipping_price' => 'fixed_cost_shipping_price',
         'retail_price' => 'retail_price',
         'tier_prices' => 'tier_prices',
+        'advanced_prices' => 'advanced_prices',
         'reserve_price' => 'reserve_price',
         'buyitnow_price' => 'buyitnow_price',
         'taxable' => 'taxable',
@@ -567,6 +583,10 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'manufacturer_ids' => 'manufacturer_ids',
         'responsible_person_ids' => 'responsible_person_ids',
         'economic_operator_id' => 'economic_operator_id',
+        'gpsr_manufacturer_type' => 'gpsr_manufacturer_type',
+        'gpsr_responsible_person_type' => 'gpsr_responsible_person_type',
+        'gpsr_serial_number' => 'gpsr_serial_number',
+        'gpsr_safety_warnings' => 'gpsr_safety_warnings',
         'idempotency_key' => 'idempotency_key'
     ];
 
@@ -592,6 +612,7 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'fixed_cost_shipping_price' => 'setFixedCostShippingPrice',
         'retail_price' => 'setRetailPrice',
         'tier_prices' => 'setTierPrices',
+        'advanced_prices' => 'setAdvancedPrices',
         'reserve_price' => 'setReservePrice',
         'buyitnow_price' => 'setBuyitnowPrice',
         'taxable' => 'setTaxable',
@@ -676,6 +697,10 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'manufacturer_ids' => 'setManufacturerIds',
         'responsible_person_ids' => 'setResponsiblePersonIds',
         'economic_operator_id' => 'setEconomicOperatorId',
+        'gpsr_manufacturer_type' => 'setGpsrManufacturerType',
+        'gpsr_responsible_person_type' => 'setGpsrResponsiblePersonType',
+        'gpsr_serial_number' => 'setGpsrSerialNumber',
+        'gpsr_safety_warnings' => 'setGpsrSafetyWarnings',
         'idempotency_key' => 'setIdempotencyKey'
     ];
 
@@ -701,6 +726,7 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'fixed_cost_shipping_price' => 'getFixedCostShippingPrice',
         'retail_price' => 'getRetailPrice',
         'tier_prices' => 'getTierPrices',
+        'advanced_prices' => 'getAdvancedPrices',
         'reserve_price' => 'getReservePrice',
         'buyitnow_price' => 'getBuyitnowPrice',
         'taxable' => 'getTaxable',
@@ -785,6 +811,10 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'manufacturer_ids' => 'getManufacturerIds',
         'responsible_person_ids' => 'getResponsiblePersonIds',
         'economic_operator_id' => 'getEconomicOperatorId',
+        'gpsr_manufacturer_type' => 'getGpsrManufacturerType',
+        'gpsr_responsible_person_type' => 'getGpsrResponsiblePersonType',
+        'gpsr_serial_number' => 'getGpsrSerialNumber',
+        'gpsr_safety_warnings' => 'getGpsrSafetyWarnings',
         'idempotency_key' => 'getIdempotencyKey'
     ];
 
@@ -861,6 +891,7 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('fixed_cost_shipping_price', $data ?? [], null);
         $this->setIfExists('retail_price', $data ?? [], null);
         $this->setIfExists('tier_prices', $data ?? [], null);
+        $this->setIfExists('advanced_prices', $data ?? [], null);
         $this->setIfExists('reserve_price', $data ?? [], null);
         $this->setIfExists('buyitnow_price', $data ?? [], null);
         $this->setIfExists('taxable', $data ?? [], null);
@@ -945,6 +976,10 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('manufacturer_ids', $data ?? [], null);
         $this->setIfExists('responsible_person_ids', $data ?? [], null);
         $this->setIfExists('economic_operator_id', $data ?? [], null);
+        $this->setIfExists('gpsr_manufacturer_type', $data ?? [], null);
+        $this->setIfExists('gpsr_responsible_person_type', $data ?? [], null);
+        $this->setIfExists('gpsr_serial_number', $data ?? [], null);
+        $this->setIfExists('gpsr_safety_warnings', $data ?? [], null);
         $this->setIfExists('idempotency_key', $data ?? [], null);
     }
 
@@ -1426,6 +1461,33 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable tier_prices cannot be null');
         }
         $this->container['tier_prices'] = $tier_prices;
+
+        return $this;
+    }
+
+    /**
+     * Gets advanced_prices
+     *
+     * @return \OpenAPI\Client\Model\ProductAddAdvancedPricesInner[]|null
+     */
+    public function getAdvancedPrices()
+    {
+        return $this->container['advanced_prices'];
+    }
+
+    /**
+     * Sets advanced_prices
+     *
+     * @param \OpenAPI\Client\Model\ProductAddAdvancedPricesInner[]|null $advanced_prices Defines product's advanced prices
+     *
+     * @return self
+     */
+    public function setAdvancedPrices($advanced_prices)
+    {
+        if (is_null($advanced_prices)) {
+            throw new \InvalidArgumentException('non-nullable advanced_prices cannot be null');
+        }
+        $this->container['advanced_prices'] = $advanced_prices;
 
         return $this;
     }
@@ -3701,6 +3763,114 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable economic_operator_id cannot be null');
         }
         $this->container['economic_operator_id'] = $economic_operator_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets gpsr_manufacturer_type
+     *
+     * @return string|null
+     */
+    public function getGpsrManufacturerType()
+    {
+        return $this->container['gpsr_manufacturer_type'];
+    }
+
+    /**
+     * Sets gpsr_manufacturer_type
+     *
+     * @param string|null $gpsr_manufacturer_type Who the manufacturer of the product is under the EU General Product Safety Regulation (GPSR): <code>seller</code> - the shop itself, <code>economic_operator</code> - the economic operator passed in manufacturer_ids. When manufacturer_ids is passed without this parameter, economic_operator is set.
+     *
+     * @return self
+     */
+    public function setGpsrManufacturerType($gpsr_manufacturer_type)
+    {
+        if (is_null($gpsr_manufacturer_type)) {
+            throw new \InvalidArgumentException('non-nullable gpsr_manufacturer_type cannot be null');
+        }
+        $this->container['gpsr_manufacturer_type'] = $gpsr_manufacturer_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets gpsr_responsible_person_type
+     *
+     * @return string|null
+     */
+    public function getGpsrResponsiblePersonType()
+    {
+        return $this->container['gpsr_responsible_person_type'];
+    }
+
+    /**
+     * Sets gpsr_responsible_person_type
+     *
+     * @param string|null $gpsr_responsible_person_type Who the EU responsible person for the product is under the EU General Product Safety Regulation (GPSR): <code>seller</code> - the shop itself, only for a shop with its legal address in the EU, <code>economic_operator</code> - the economic operator passed in responsible_person_ids. When responsible_person_ids is passed without this parameter, economic_operator is set.
+     *
+     * @return self
+     */
+    public function setGpsrResponsiblePersonType($gpsr_responsible_person_type)
+    {
+        if (is_null($gpsr_responsible_person_type)) {
+            throw new \InvalidArgumentException('non-nullable gpsr_responsible_person_type cannot be null');
+        }
+        $this->container['gpsr_responsible_person_type'] = $gpsr_responsible_person_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets gpsr_serial_number
+     *
+     * @return string|null
+     */
+    public function getGpsrSerialNumber()
+    {
+        return $this->container['gpsr_serial_number'];
+    }
+
+    /**
+     * Sets gpsr_serial_number
+     *
+     * @param string|null $gpsr_serial_number The serial number, batch number or lot identifier that traces the product under the EU General Product Safety Regulation (GPSR), up to 255 characters.
+     *
+     * @return self
+     */
+    public function setGpsrSerialNumber($gpsr_serial_number)
+    {
+        if (is_null($gpsr_serial_number)) {
+            throw new \InvalidArgumentException('non-nullable gpsr_serial_number cannot be null');
+        }
+        $this->container['gpsr_serial_number'] = $gpsr_serial_number;
+
+        return $this;
+    }
+
+    /**
+     * Gets gpsr_safety_warnings
+     *
+     * @return string|null
+     */
+    public function getGpsrSafetyWarnings()
+    {
+        return $this->container['gpsr_safety_warnings'];
+    }
+
+    /**
+     * Sets gpsr_safety_warnings
+     *
+     * @param string|null $gpsr_safety_warnings Safety warnings and safety information of the product under the EU General Product Safety Regulation (GPSR), shown to buyers on the product page, up to 102,400 characters.
+     *
+     * @return self
+     */
+    public function setGpsrSafetyWarnings($gpsr_safety_warnings)
+    {
+        if (is_null($gpsr_safety_warnings)) {
+            throw new \InvalidArgumentException('non-nullable gpsr_safety_warnings cannot be null');
+        }
+        $this->container['gpsr_safety_warnings'] = $gpsr_safety_warnings;
 
         return $this;
     }

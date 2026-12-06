@@ -414,6 +414,15 @@ class ProductVariantUpdateTest extends TestCase
     }
 
     /**
+     * Test attribute "advanced_prices"
+     */
+    public function testPropertyAdvancedPrices()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "measure_unit"
      */
     public function testPropertyMeasureUnit()

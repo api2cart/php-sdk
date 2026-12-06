@@ -527,6 +527,7 @@ Class | Method | HTTP request | Description
 - [ProductAdd](docs/Model/ProductAdd.md)
 - [ProductAdd200Response](docs/Model/ProductAdd200Response.md)
 - [ProductAdd200ResponseResult](docs/Model/ProductAdd200ResponseResult.md)
+- [ProductAddAdvancedPricesInner](docs/Model/ProductAddAdvancedPricesInner.md)
 - [ProductAddBatch](docs/Model/ProductAddBatch.md)
 - [ProductAddBatchPayloadInner](docs/Model/ProductAddBatchPayloadInner.md)
 - [ProductAddBatchPayloadInnerAdvancedPricesInner](docs/Model/ProductAddBatchPayloadInnerAdvancedPricesInner.md)

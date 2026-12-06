@@ -95,6 +95,7 @@ class ProductVariantUpdate implements ModelInterface, ArrayAccess, \JsonSerializ
         'fixed_cost_shipping_price' => 'float',
         'sprice_create' => 'string',
         'sprice_expire' => 'string',
+        'advanced_prices' => '\OpenAPI\Client\Model\ProductAddAdvancedPricesInner[]',
         'measure_unit' => 'string',
         'unit_price' => 'float',
         'weight' => 'float',
@@ -165,6 +166,7 @@ class ProductVariantUpdate implements ModelInterface, ArrayAccess, \JsonSerializ
         'fixed_cost_shipping_price' => null,
         'sprice_create' => null,
         'sprice_expire' => null,
+        'advanced_prices' => null,
         'measure_unit' => null,
         'unit_price' => null,
         'weight' => null,
@@ -233,6 +235,7 @@ class ProductVariantUpdate implements ModelInterface, ArrayAccess, \JsonSerializ
         'fixed_cost_shipping_price' => false,
         'sprice_create' => false,
         'sprice_expire' => false,
+        'advanced_prices' => false,
         'measure_unit' => false,
         'unit_price' => false,
         'weight' => false,
@@ -381,6 +384,7 @@ class ProductVariantUpdate implements ModelInterface, ArrayAccess, \JsonSerializ
         'fixed_cost_shipping_price' => 'fixed_cost_shipping_price',
         'sprice_create' => 'sprice_create',
         'sprice_expire' => 'sprice_expire',
+        'advanced_prices' => 'advanced_prices',
         'measure_unit' => 'measure_unit',
         'unit_price' => 'unit_price',
         'weight' => 'weight',
@@ -449,6 +453,7 @@ class ProductVariantUpdate implements ModelInterface, ArrayAccess, \JsonSerializ
         'fixed_cost_shipping_price' => 'setFixedCostShippingPrice',
         'sprice_create' => 'setSpriceCreate',
         'sprice_expire' => 'setSpriceExpire',
+        'advanced_prices' => 'setAdvancedPrices',
         'measure_unit' => 'setMeasureUnit',
         'unit_price' => 'setUnitPrice',
         'weight' => 'setWeight',
@@ -517,6 +522,7 @@ class ProductVariantUpdate implements ModelInterface, ArrayAccess, \JsonSerializ
         'fixed_cost_shipping_price' => 'getFixedCostShippingPrice',
         'sprice_create' => 'getSpriceCreate',
         'sprice_expire' => 'getSpriceExpire',
+        'advanced_prices' => 'getAdvancedPrices',
         'measure_unit' => 'getMeasureUnit',
         'unit_price' => 'getUnitPrice',
         'weight' => 'getWeight',
@@ -636,6 +642,7 @@ class ProductVariantUpdate implements ModelInterface, ArrayAccess, \JsonSerializ
         $this->setIfExists('fixed_cost_shipping_price', $data ?? [], null);
         $this->setIfExists('sprice_create', $data ?? [], null);
         $this->setIfExists('sprice_expire', $data ?? [], null);
+        $this->setIfExists('advanced_prices', $data ?? [], null);
         $this->setIfExists('measure_unit', $data ?? [], null);
         $this->setIfExists('unit_price', $data ?? [], null);
         $this->setIfExists('weight', $data ?? [], 0);
@@ -1698,6 +1705,33 @@ class ProductVariantUpdate implements ModelInterface, ArrayAccess, \JsonSerializ
             throw new \InvalidArgumentException('non-nullable sprice_expire cannot be null');
         }
         $this->container['sprice_expire'] = $sprice_expire;
+
+        return $this;
+    }
+
+    /**
+     * Gets advanced_prices
+     *
+     * @return \OpenAPI\Client\Model\ProductAddAdvancedPricesInner[]|null
+     */
+    public function getAdvancedPrices()
+    {
+        return $this->container['advanced_prices'];
+    }
+
+    /**
+     * Sets advanced_prices
+     *
+     * @param \OpenAPI\Client\Model\ProductAddAdvancedPricesInner[]|null $advanced_prices Defines product's advanced prices
+     *
+     * @return self
+     */
+    public function setAdvancedPrices($advanced_prices)
+    {
+        if (is_null($advanced_prices)) {
+            throw new \InvalidArgumentException('non-nullable advanced_prices cannot be null');
+        }
+        $this->container['advanced_prices'] = $advanced_prices;
 
         return $this;
     }

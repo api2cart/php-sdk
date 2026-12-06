@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **special_price** | **float** |  | [optional]
 **cost_price** | **float** |  | [optional]
 **retail_price** | **float** |  | [optional]
+**old_price** | **float** |  | [optional]
 **advanced_prices** | [**\OpenAPI\Client\Model\ProductUpdateBatchPayloadInnerAdvancedPricesInner[]**](ProductUpdateBatchPayloadInnerAdvancedPricesInner.md) | If an empty array is passed, all entries will be deleted when the &#39;nested_items_update_behaviour&#39; parameter is set to &#39;replace&#39;. | [optional]
 **quantity** | **float** |  | [optional]
 **reserve_quantity** | **float** |  | [optional]

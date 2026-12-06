@@ -80,6 +80,7 @@ class ProductVariantAdd implements ModelInterface, ArrayAccess, \JsonSerializabl
         'sprice_modified' => 'string',
         'sprice_expire' => 'string',
         'tier_prices' => '\OpenAPI\Client\Model\ProductAddTierPricesInner[]',
+        'advanced_prices' => '\OpenAPI\Client\Model\ProductAddAdvancedPricesInner[]',
         'measure_unit' => 'string',
         'unit_price' => 'float',
         'prices_inc_tax' => 'bool',
@@ -88,6 +89,8 @@ class ProductVariantAdd implements ModelInterface, ArrayAccess, \JsonSerializabl
         'in_stock' => 'bool',
         'backorder_status' => 'string',
         'manage_stock' => 'bool',
+        'min_order_quantity' => 'float',
+        'max_order_quantity' => 'float',
         'low_stock_threshold' => 'float',
         'weight' => 'float',
         'width' => 'float',
@@ -150,6 +153,7 @@ class ProductVariantAdd implements ModelInterface, ArrayAccess, \JsonSerializabl
         'sprice_modified' => null,
         'sprice_expire' => null,
         'tier_prices' => null,
+        'advanced_prices' => null,
         'measure_unit' => null,
         'unit_price' => null,
         'prices_inc_tax' => null,
@@ -158,6 +162,8 @@ class ProductVariantAdd implements ModelInterface, ArrayAccess, \JsonSerializabl
         'in_stock' => null,
         'backorder_status' => null,
         'manage_stock' => null,
+        'min_order_quantity' => null,
+        'max_order_quantity' => null,
         'low_stock_threshold' => null,
         'weight' => null,
         'width' => null,
@@ -218,6 +224,7 @@ class ProductVariantAdd implements ModelInterface, ArrayAccess, \JsonSerializabl
         'sprice_modified' => false,
         'sprice_expire' => false,
         'tier_prices' => false,
+        'advanced_prices' => false,
         'measure_unit' => false,
         'unit_price' => false,
         'prices_inc_tax' => false,
@@ -226,6 +233,8 @@ class ProductVariantAdd implements ModelInterface, ArrayAccess, \JsonSerializabl
         'in_stock' => false,
         'backorder_status' => false,
         'manage_stock' => false,
+        'min_order_quantity' => false,
+        'max_order_quantity' => false,
         'low_stock_threshold' => false,
         'weight' => false,
         'width' => false,
@@ -366,6 +375,7 @@ class ProductVariantAdd implements ModelInterface, ArrayAccess, \JsonSerializabl
         'sprice_modified' => 'sprice_modified',
         'sprice_expire' => 'sprice_expire',
         'tier_prices' => 'tier_prices',
+        'advanced_prices' => 'advanced_prices',
         'measure_unit' => 'measure_unit',
         'unit_price' => 'unit_price',
         'prices_inc_tax' => 'prices_inc_tax',
@@ -374,6 +384,8 @@ class ProductVariantAdd implements ModelInterface, ArrayAccess, \JsonSerializabl
         'in_stock' => 'in_stock',
         'backorder_status' => 'backorder_status',
         'manage_stock' => 'manage_stock',
+        'min_order_quantity' => 'min_order_quantity',
+        'max_order_quantity' => 'max_order_quantity',
         'low_stock_threshold' => 'low_stock_threshold',
         'weight' => 'weight',
         'width' => 'width',
@@ -434,6 +446,7 @@ class ProductVariantAdd implements ModelInterface, ArrayAccess, \JsonSerializabl
         'sprice_modified' => 'setSpriceModified',
         'sprice_expire' => 'setSpriceExpire',
         'tier_prices' => 'setTierPrices',
+        'advanced_prices' => 'setAdvancedPrices',
         'measure_unit' => 'setMeasureUnit',
         'unit_price' => 'setUnitPrice',
         'prices_inc_tax' => 'setPricesIncTax',
@@ -442,6 +455,8 @@ class ProductVariantAdd implements ModelInterface, ArrayAccess, \JsonSerializabl
         'in_stock' => 'setInStock',
         'backorder_status' => 'setBackorderStatus',
         'manage_stock' => 'setManageStock',
+        'min_order_quantity' => 'setMinOrderQuantity',
+        'max_order_quantity' => 'setMaxOrderQuantity',
         'low_stock_threshold' => 'setLowStockThreshold',
         'weight' => 'setWeight',
         'width' => 'setWidth',
@@ -502,6 +517,7 @@ class ProductVariantAdd implements ModelInterface, ArrayAccess, \JsonSerializabl
         'sprice_modified' => 'getSpriceModified',
         'sprice_expire' => 'getSpriceExpire',
         'tier_prices' => 'getTierPrices',
+        'advanced_prices' => 'getAdvancedPrices',
         'measure_unit' => 'getMeasureUnit',
         'unit_price' => 'getUnitPrice',
         'prices_inc_tax' => 'getPricesIncTax',
@@ -510,6 +526,8 @@ class ProductVariantAdd implements ModelInterface, ArrayAccess, \JsonSerializabl
         'in_stock' => 'getInStock',
         'backorder_status' => 'getBackorderStatus',
         'manage_stock' => 'getManageStock',
+        'min_order_quantity' => 'getMinOrderQuantity',
+        'max_order_quantity' => 'getMaxOrderQuantity',
         'low_stock_threshold' => 'getLowStockThreshold',
         'weight' => 'getWeight',
         'width' => 'getWidth',
@@ -621,6 +639,7 @@ class ProductVariantAdd implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('sprice_modified', $data ?? [], null);
         $this->setIfExists('sprice_expire', $data ?? [], null);
         $this->setIfExists('tier_prices', $data ?? [], null);
+        $this->setIfExists('advanced_prices', $data ?? [], null);
         $this->setIfExists('measure_unit', $data ?? [], null);
         $this->setIfExists('unit_price', $data ?? [], null);
         $this->setIfExists('prices_inc_tax', $data ?? [], false);
@@ -629,6 +648,8 @@ class ProductVariantAdd implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('in_stock', $data ?? [], null);
         $this->setIfExists('backorder_status', $data ?? [], null);
         $this->setIfExists('manage_stock', $data ?? [], null);
+        $this->setIfExists('min_order_quantity', $data ?? [], null);
+        $this->setIfExists('max_order_quantity', $data ?? [], null);
         $this->setIfExists('low_stock_threshold', $data ?? [], null);
         $this->setIfExists('weight', $data ?? [], 0);
         $this->setIfExists('width', $data ?? [], null);
@@ -1301,6 +1322,33 @@ class ProductVariantAdd implements ModelInterface, ArrayAccess, \JsonSerializabl
     }
 
     /**
+     * Gets advanced_prices
+     *
+     * @return \OpenAPI\Client\Model\ProductAddAdvancedPricesInner[]|null
+     */
+    public function getAdvancedPrices()
+    {
+        return $this->container['advanced_prices'];
+    }
+
+    /**
+     * Sets advanced_prices
+     *
+     * @param \OpenAPI\Client\Model\ProductAddAdvancedPricesInner[]|null $advanced_prices Defines product's advanced prices
+     *
+     * @return self
+     */
+    public function setAdvancedPrices($advanced_prices)
+    {
+        if (is_null($advanced_prices)) {
+            throw new \InvalidArgumentException('non-nullable advanced_prices cannot be null');
+        }
+        $this->container['advanced_prices'] = $advanced_prices;
+
+        return $this;
+    }
+
+    /**
      * Gets measure_unit
      *
      * @return string|null
@@ -1512,6 +1560,60 @@ class ProductVariantAdd implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable manage_stock cannot be null');
         }
         $this->container['manage_stock'] = $manage_stock;
+
+        return $this;
+    }
+
+    /**
+     * Gets min_order_quantity
+     *
+     * @return float|null
+     */
+    public function getMinOrderQuantity()
+    {
+        return $this->container['min_order_quantity'];
+    }
+
+    /**
+     * Sets min_order_quantity
+     *
+     * @param float|null $min_order_quantity The minimum quantity an order must contain, to be eligible to purchase this product.
+     *
+     * @return self
+     */
+    public function setMinOrderQuantity($min_order_quantity)
+    {
+        if (is_null($min_order_quantity)) {
+            throw new \InvalidArgumentException('non-nullable min_order_quantity cannot be null');
+        }
+        $this->container['min_order_quantity'] = $min_order_quantity;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_order_quantity
+     *
+     * @return float|null
+     */
+    public function getMaxOrderQuantity()
+    {
+        return $this->container['max_order_quantity'];
+    }
+
+    /**
+     * Sets max_order_quantity
+     *
+     * @param float|null $max_order_quantity The maximum quantity an order can contain when purchasing the product.
+     *
+     * @return self
+     */
+    public function setMaxOrderQuantity($max_order_quantity)
+    {
+        if (is_null($max_order_quantity)) {
+            throw new \InvalidArgumentException('non-nullable max_order_quantity cannot be null');
+        }
+        $this->container['max_order_quantity'] = $max_order_quantity;
 
         return $this;
     }

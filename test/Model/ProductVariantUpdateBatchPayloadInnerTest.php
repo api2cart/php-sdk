@@ -216,6 +216,15 @@ class ProductVariantUpdateBatchPayloadInnerTest extends TestCase
     }
 
     /**
+     * Test attribute "old_price"
+     */
+    public function testPropertyOldPrice()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "advanced_prices"
      */
     public function testPropertyAdvancedPrices()

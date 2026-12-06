@@ -225,6 +225,15 @@ class ProductUpdateTest extends TestCase
     }
 
     /**
+     * Test attribute "advanced_prices"
+     */
+    public function testPropertyAdvancedPrices()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "reserve_price"
      */
     public function testPropertyReservePrice()
@@ -975,6 +984,42 @@ class ProductUpdateTest extends TestCase
      * Test attribute "economic_operator_id"
      */
     public function testPropertyEconomicOperatorId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "gpsr_manufacturer_type"
+     */
+    public function testPropertyGpsrManufacturerType()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "gpsr_responsible_person_type"
+     */
+    public function testPropertyGpsrResponsiblePersonType()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "gpsr_serial_number"
+     */
+    public function testPropertyGpsrSerialNumber()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "gpsr_safety_warnings"
+     */
+    public function testPropertyGpsrSafetyWarnings()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

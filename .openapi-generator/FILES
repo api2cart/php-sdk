@@ -293,6 +293,7 @@ docs/Model/Product.md
 docs/Model/ProductAdd.md
 docs/Model/ProductAdd200Response.md
 docs/Model/ProductAdd200ResponseResult.md
+docs/Model/ProductAddAdvancedPricesInner.md
 docs/Model/ProductAddBatch.md
 docs/Model/ProductAddBatchPayloadInner.md
 docs/Model/ProductAddBatchPayloadInnerAdvancedPricesInner.md
@@ -776,6 +777,7 @@ lib/Model/Product.php
 lib/Model/ProductAdd.php
 lib/Model/ProductAdd200Response.php
 lib/Model/ProductAdd200ResponseResult.php
+lib/Model/ProductAddAdvancedPricesInner.php
 lib/Model/ProductAddBatch.php
 lib/Model/ProductAddBatchPayloadInner.php
 lib/Model/ProductAddBatchPayloadInnerAdvancedPricesInner.php
@@ -1254,6 +1256,7 @@ test/Model/PluginListTest.php
 test/Model/PluginTest.php
 test/Model/ProductAdd200ResponseResultTest.php
 test/Model/ProductAdd200ResponseTest.php
+test/Model/ProductAddAdvancedPricesInnerTest.php
 test/Model/ProductAddBatchPayloadInnerAdvancedPricesInnerTest.php
 test/Model/ProductAddBatchPayloadInnerImagesInnerTest.php
 test/Model/ProductAddBatchPayloadInnerSalesTaxTest.php

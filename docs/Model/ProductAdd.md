@@ -31,6 +31,7 @@ Name | Type | Description | Notes
 **cost_price** | **float** | Defines new product&#39;s cost price | [optional]
 **fixed_cost_shipping_price** | **float** | Specifies product&#39;s fixed cost shipping price | [optional]
 **tier_prices** | [**\OpenAPI\Client\Model\ProductAddTierPricesInner[]**](ProductAddTierPricesInner.md) | Defines product&#39;s tier prices | [optional]
+**advanced_prices** | [**\OpenAPI\Client\Model\ProductAddAdvancedPricesInner[]**](ProductAddAdvancedPricesInner.md) | Defines product&#39;s advanced prices | [optional]
 **group_prices** | [**\OpenAPI\Client\Model\ProductAddGroupPricesInner[]**](ProductAddGroupPricesInner.md) | Defines product&#39;s group prices | [optional]
 **buyitnow_price** | **float** | Defines buy it now value | [optional]
 **reserve_price** | **float** | Defines reserve price value | [optional]
@@ -132,6 +133,10 @@ Name | Type | Description | Notes
 **personalization_questions** | [**\OpenAPI\Client\Model\ProductAddPersonalizationQuestionsInner[]**](ProductAddPersonalizationQuestionsInner.md) | Defines personalization questions for the listing as an array of question objects. Each question object supports the following fields: question_id (integer, nullable), question_text (string, 1-45 chars), instructions (string, nullable), question_type (string), required (boolean), max_allowed_characters (integer, nullable), max_allowed_files (integer, nullable), options (array, nullable). Cannot be used together with &lt;strong&gt;personalization_details&lt;/strong&gt;. | [optional]
 **manufacturer_ids** | **string** | A comma-separated list of manufacturer IDs. Retrieve the IDs from the cart.info method. | [optional]
 **responsible_person_ids** | **string** | A comma-separated list of responsible person IDs. Retrieve the IDs from the cart.info method. | [optional]
+**gpsr_manufacturer_type** | **string** | Who the manufacturer of the product is under the EU General Product Safety Regulation (GPSR): &lt;code&gt;seller&lt;/code&gt; - the shop itself, &lt;code&gt;economic_operator&lt;/code&gt; - the economic operator passed in manufacturer_ids. When manufacturer_ids is passed without this parameter, economic_operator is set. | [optional]
+**gpsr_responsible_person_type** | **string** | Who the EU responsible person for the product is under the EU General Product Safety Regulation (GPSR): &lt;code&gt;seller&lt;/code&gt; - the shop itself, only for a shop with its legal address in the EU, &lt;code&gt;economic_operator&lt;/code&gt; - the economic operator passed in responsible_person_ids. When responsible_person_ids is passed without this parameter, economic_operator is set. | [optional]
+**gpsr_serial_number** | **string** | The serial number, batch number or lot identifier that traces the product under the EU General Product Safety Regulation (GPSR), up to 255 characters. | [optional]
+**gpsr_safety_warnings** | **string** | Safety warnings and safety information of the product under the EU General Product Safety Regulation (GPSR), shown to buyers on the product page, up to 102,400 characters. | [optional]
 **idempotency_key** | **string** | A unique identifier associated with a specific request. Repeated requests with the same &lt;strong&gt;idempotency_key&lt;/strong&gt; return a cached response without re-executing the business logic. &lt;strong&gt;Please note that the cache lifetime is 15 minutes.&lt;/strong&gt; | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
