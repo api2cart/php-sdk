@@ -95,6 +95,8 @@ class ProductVariantUpdateBatchPayloadInner implements ModelInterface, ArrayAcce
         'is_virtual' => 'bool',
         'downloadable' => 'bool',
         'manage_stock' => 'bool',
+        'min_order_quantity' => 'int',
+        'max_order_quantity' => 'int',
         'is_free_shipping' => 'bool',
         'seo_url' => 'string',
         'meta_title' => 'string',
@@ -154,6 +156,8 @@ class ProductVariantUpdateBatchPayloadInner implements ModelInterface, ArrayAcce
         'is_virtual' => null,
         'downloadable' => null,
         'manage_stock' => null,
+        'min_order_quantity' => null,
+        'max_order_quantity' => null,
         'is_free_shipping' => null,
         'seo_url' => null,
         'meta_title' => null,
@@ -211,6 +215,8 @@ class ProductVariantUpdateBatchPayloadInner implements ModelInterface, ArrayAcce
         'is_virtual' => false,
         'downloadable' => false,
         'manage_stock' => false,
+        'min_order_quantity' => false,
+        'max_order_quantity' => false,
         'is_free_shipping' => false,
         'seo_url' => false,
         'meta_title' => false,
@@ -348,6 +354,8 @@ class ProductVariantUpdateBatchPayloadInner implements ModelInterface, ArrayAcce
         'is_virtual' => 'is_virtual',
         'downloadable' => 'downloadable',
         'manage_stock' => 'manage_stock',
+        'min_order_quantity' => 'min_order_quantity',
+        'max_order_quantity' => 'max_order_quantity',
         'is_free_shipping' => 'is_free_shipping',
         'seo_url' => 'seo_url',
         'meta_title' => 'meta_title',
@@ -405,6 +413,8 @@ class ProductVariantUpdateBatchPayloadInner implements ModelInterface, ArrayAcce
         'is_virtual' => 'setIsVirtual',
         'downloadable' => 'setDownloadable',
         'manage_stock' => 'setManageStock',
+        'min_order_quantity' => 'setMinOrderQuantity',
+        'max_order_quantity' => 'setMaxOrderQuantity',
         'is_free_shipping' => 'setIsFreeShipping',
         'seo_url' => 'setSeoUrl',
         'meta_title' => 'setMetaTitle',
@@ -462,6 +472,8 @@ class ProductVariantUpdateBatchPayloadInner implements ModelInterface, ArrayAcce
         'is_virtual' => 'getIsVirtual',
         'downloadable' => 'getDownloadable',
         'manage_stock' => 'getManageStock',
+        'min_order_quantity' => 'getMinOrderQuantity',
+        'max_order_quantity' => 'getMaxOrderQuantity',
         'is_free_shipping' => 'getIsFreeShipping',
         'seo_url' => 'getSeoUrl',
         'meta_title' => 'getMetaTitle',
@@ -570,6 +582,8 @@ class ProductVariantUpdateBatchPayloadInner implements ModelInterface, ArrayAcce
         $this->setIfExists('is_virtual', $data ?? [], null);
         $this->setIfExists('downloadable', $data ?? [], null);
         $this->setIfExists('manage_stock', $data ?? [], null);
+        $this->setIfExists('min_order_quantity', $data ?? [], null);
+        $this->setIfExists('max_order_quantity', $data ?? [], null);
         $this->setIfExists('is_free_shipping', $data ?? [], null);
         $this->setIfExists('seo_url', $data ?? [], null);
         $this->setIfExists('meta_title', $data ?? [], null);
@@ -1643,6 +1657,60 @@ class ProductVariantUpdateBatchPayloadInner implements ModelInterface, ArrayAcce
             throw new \InvalidArgumentException('non-nullable manage_stock cannot be null');
         }
         $this->container['manage_stock'] = $manage_stock;
+
+        return $this;
+    }
+
+    /**
+     * Gets min_order_quantity
+     *
+     * @return int|null
+     */
+    public function getMinOrderQuantity()
+    {
+        return $this->container['min_order_quantity'];
+    }
+
+    /**
+     * Sets min_order_quantity
+     *
+     * @param int|null $min_order_quantity min_order_quantity
+     *
+     * @return self
+     */
+    public function setMinOrderQuantity($min_order_quantity)
+    {
+        if (is_null($min_order_quantity)) {
+            throw new \InvalidArgumentException('non-nullable min_order_quantity cannot be null');
+        }
+        $this->container['min_order_quantity'] = $min_order_quantity;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_order_quantity
+     *
+     * @return int|null
+     */
+    public function getMaxOrderQuantity()
+    {
+        return $this->container['max_order_quantity'];
+    }
+
+    /**
+     * Sets max_order_quantity
+     *
+     * @param int|null $max_order_quantity max_order_quantity
+     *
+     * @return self
+     */
+    public function setMaxOrderQuantity($max_order_quantity)
+    {
+        if (is_null($max_order_quantity)) {
+            throw new \InvalidArgumentException('non-nullable max_order_quantity cannot be null');
+        }
+        $this->container['max_order_quantity'] = $max_order_quantity;
 
         return $this;
     }

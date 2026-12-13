@@ -93,6 +93,8 @@ class ProductUpdateBatchPayloadInner implements ModelInterface, ArrayAccess, \Js
         'dimensions_unit' => 'string',
         'weight_unit' => 'string',
         'manage_stock' => 'bool',
+        'min_order_quantity' => 'int',
+        'max_order_quantity' => 'int',
         'in_stock' => 'bool',
         'backorder_status' => 'string',
         'is_free_shipping' => 'bool',
@@ -167,6 +169,8 @@ class ProductUpdateBatchPayloadInner implements ModelInterface, ArrayAccess, \Js
         'dimensions_unit' => null,
         'weight_unit' => null,
         'manage_stock' => null,
+        'min_order_quantity' => null,
+        'max_order_quantity' => null,
         'in_stock' => null,
         'backorder_status' => null,
         'is_free_shipping' => null,
@@ -239,6 +243,8 @@ class ProductUpdateBatchPayloadInner implements ModelInterface, ArrayAccess, \Js
         'dimensions_unit' => false,
         'weight_unit' => false,
         'manage_stock' => false,
+        'min_order_quantity' => false,
+        'max_order_quantity' => false,
         'in_stock' => false,
         'backorder_status' => false,
         'is_free_shipping' => false,
@@ -391,6 +397,8 @@ class ProductUpdateBatchPayloadInner implements ModelInterface, ArrayAccess, \Js
         'dimensions_unit' => 'dimensions_unit',
         'weight_unit' => 'weight_unit',
         'manage_stock' => 'manage_stock',
+        'min_order_quantity' => 'min_order_quantity',
+        'max_order_quantity' => 'max_order_quantity',
         'in_stock' => 'in_stock',
         'backorder_status' => 'backorder_status',
         'is_free_shipping' => 'is_free_shipping',
@@ -463,6 +471,8 @@ class ProductUpdateBatchPayloadInner implements ModelInterface, ArrayAccess, \Js
         'dimensions_unit' => 'setDimensionsUnit',
         'weight_unit' => 'setWeightUnit',
         'manage_stock' => 'setManageStock',
+        'min_order_quantity' => 'setMinOrderQuantity',
+        'max_order_quantity' => 'setMaxOrderQuantity',
         'in_stock' => 'setInStock',
         'backorder_status' => 'setBackorderStatus',
         'is_free_shipping' => 'setIsFreeShipping',
@@ -535,6 +545,8 @@ class ProductUpdateBatchPayloadInner implements ModelInterface, ArrayAccess, \Js
         'dimensions_unit' => 'getDimensionsUnit',
         'weight_unit' => 'getWeightUnit',
         'manage_stock' => 'getManageStock',
+        'min_order_quantity' => 'getMinOrderQuantity',
+        'max_order_quantity' => 'getMaxOrderQuantity',
         'in_stock' => 'getInStock',
         'backorder_status' => 'getBackorderStatus',
         'is_free_shipping' => 'getIsFreeShipping',
@@ -658,6 +670,8 @@ class ProductUpdateBatchPayloadInner implements ModelInterface, ArrayAccess, \Js
         $this->setIfExists('dimensions_unit', $data ?? [], null);
         $this->setIfExists('weight_unit', $data ?? [], null);
         $this->setIfExists('manage_stock', $data ?? [], null);
+        $this->setIfExists('min_order_quantity', $data ?? [], null);
+        $this->setIfExists('max_order_quantity', $data ?? [], null);
         $this->setIfExists('in_stock', $data ?? [], null);
         $this->setIfExists('backorder_status', $data ?? [], null);
         $this->setIfExists('is_free_shipping', $data ?? [], null);
@@ -1695,6 +1709,60 @@ class ProductUpdateBatchPayloadInner implements ModelInterface, ArrayAccess, \Js
             throw new \InvalidArgumentException('non-nullable manage_stock cannot be null');
         }
         $this->container['manage_stock'] = $manage_stock;
+
+        return $this;
+    }
+
+    /**
+     * Gets min_order_quantity
+     *
+     * @return int|null
+     */
+    public function getMinOrderQuantity()
+    {
+        return $this->container['min_order_quantity'];
+    }
+
+    /**
+     * Sets min_order_quantity
+     *
+     * @param int|null $min_order_quantity min_order_quantity
+     *
+     * @return self
+     */
+    public function setMinOrderQuantity($min_order_quantity)
+    {
+        if (is_null($min_order_quantity)) {
+            throw new \InvalidArgumentException('non-nullable min_order_quantity cannot be null');
+        }
+        $this->container['min_order_quantity'] = $min_order_quantity;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_order_quantity
+     *
+     * @return int|null
+     */
+    public function getMaxOrderQuantity()
+    {
+        return $this->container['max_order_quantity'];
+    }
+
+    /**
+     * Sets max_order_quantity
+     *
+     * @param int|null $max_order_quantity max_order_quantity
+     *
+     * @return self
+     */
+    public function setMaxOrderQuantity($max_order_quantity)
+    {
+        if (is_null($max_order_quantity)) {
+            throw new \InvalidArgumentException('non-nullable max_order_quantity cannot be null');
+        }
+        $this->container['max_order_quantity'] = $max_order_quantity;
 
         return $this;
     }

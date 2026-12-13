@@ -1199,7 +1199,7 @@ class ProductVariantAdd implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets special_price
      *
-     * @param float|null $special_price Specifies variant's model that has to be added
+     * @param float|null $special_price Defines new product's variant special price
      *
      * @return self
      */

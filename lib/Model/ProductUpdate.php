@@ -152,7 +152,6 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'check_process_status' => 'bool',
         'specifics' => '\OpenAPI\Client\Model\ProductAddSpecificsInner[]',
         'shop_section_id' => 'int',
-        'personalization_details' => '\OpenAPI\Client\Model\ProductAddPersonalizationDetails',
         'personalization_questions' => '\OpenAPI\Client\Model\ProductAddPersonalizationQuestionsInner[]',
         'external_product_link' => 'string',
         'marketplace_item_properties' => 'string',
@@ -268,7 +267,6 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'check_process_status' => null,
         'specifics' => null,
         'shop_section_id' => null,
-        'personalization_details' => null,
         'personalization_questions' => null,
         'external_product_link' => null,
         'marketplace_item_properties' => null,
@@ -382,7 +380,6 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'check_process_status' => false,
         'specifics' => false,
         'shop_section_id' => false,
-        'personalization_details' => false,
         'personalization_questions' => false,
         'external_product_link' => false,
         'marketplace_item_properties' => false,
@@ -576,7 +573,6 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'check_process_status' => 'check_process_status',
         'specifics' => 'specifics',
         'shop_section_id' => 'shop_section_id',
-        'personalization_details' => 'personalization_details',
         'personalization_questions' => 'personalization_questions',
         'external_product_link' => 'external_product_link',
         'marketplace_item_properties' => 'marketplace_item_properties',
@@ -690,7 +686,6 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'check_process_status' => 'setCheckProcessStatus',
         'specifics' => 'setSpecifics',
         'shop_section_id' => 'setShopSectionId',
-        'personalization_details' => 'setPersonalizationDetails',
         'personalization_questions' => 'setPersonalizationQuestions',
         'external_product_link' => 'setExternalProductLink',
         'marketplace_item_properties' => 'setMarketplaceItemProperties',
@@ -804,7 +799,6 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         'check_process_status' => 'getCheckProcessStatus',
         'specifics' => 'getSpecifics',
         'shop_section_id' => 'getShopSectionId',
-        'personalization_details' => 'getPersonalizationDetails',
         'personalization_questions' => 'getPersonalizationQuestions',
         'external_product_link' => 'getExternalProductLink',
         'marketplace_item_properties' => 'getMarketplaceItemProperties',
@@ -969,7 +963,6 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('check_process_status', $data ?? [], false);
         $this->setIfExists('specifics', $data ?? [], null);
         $this->setIfExists('shop_section_id', $data ?? [], null);
-        $this->setIfExists('personalization_details', $data ?? [], null);
         $this->setIfExists('personalization_questions', $data ?? [], null);
         $this->setIfExists('external_product_link', $data ?? [], null);
         $this->setIfExists('marketplace_item_properties', $data ?? [], null);
@@ -1012,10 +1005,6 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if (!is_null($this->container['personalization_questions']) && (count($this->container['personalization_questions']) > 5)) {
             $invalidProperties[] = "invalid value for 'personalization_questions', number of items must be less than or equal to 5.";
-        }
-
-        if (!is_null($this->container['personalization_questions']) && (count($this->container['personalization_questions']) < 1)) {
-            $invalidProperties[] = "invalid value for 'personalization_questions', number of items must be greater than or equal to 1.";
         }
 
         return $invalidProperties;
@@ -1289,7 +1278,7 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets special_price
      *
-     * @param float|null $special_price Defines new product's special price
+     * @param float|null $special_price Defines new product's special price.<br/>On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price
      *
      * @return self
      */
@@ -3572,33 +3561,6 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets personalization_details
-     *
-     * @return \OpenAPI\Client\Model\ProductAddPersonalizationDetails|null
-     */
-    public function getPersonalizationDetails()
-    {
-        return $this->container['personalization_details'];
-    }
-
-    /**
-     * Sets personalization_details
-     *
-     * @param \OpenAPI\Client\Model\ProductAddPersonalizationDetails|null $personalization_details personalization_details
-     *
-     * @return self
-     */
-    public function setPersonalizationDetails($personalization_details)
-    {
-        if (is_null($personalization_details)) {
-            throw new \InvalidArgumentException('non-nullable personalization_details cannot be null');
-        }
-        $this->container['personalization_details'] = $personalization_details;
-
-        return $this;
-    }
-
-    /**
      * Gets personalization_questions
      *
      * @return \OpenAPI\Client\Model\ProductAddPersonalizationQuestionsInner[]|null
@@ -3611,7 +3573,7 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets personalization_questions
      *
-     * @param \OpenAPI\Client\Model\ProductAddPersonalizationQuestionsInner[]|null $personalization_questions Defines personalization questions for the listing as an array of question objects. Each question object supports the following fields: question_id (integer, nullable), question_text (string, 1-45 chars), instructions (string, nullable), question_type (string), required (boolean), max_allowed_characters (integer, nullable), max_allowed_files (integer, nullable), options (array, nullable). Cannot be used together with <strong>personalization_details</strong>.
+     * @param \OpenAPI\Client\Model\ProductAddPersonalizationQuestionsInner[]|null $personalization_questions Defines personalization questions for the listing as an array of question objects. Each question object supports the following fields: question_id (integer, nullable), question_text (string, 1-45 chars), instructions (string, 1-120 chars, nullable), question_type (string), required (boolean), max_allowed_characters (integer, nullable), max_allowed_files (integer, nullable), options (array, nullable), add_on_price (number, nullable). add_on_price is the price the buyer pays for the answer, in the shop currency, within the limits Etsy sets for it; Etsy accepts it on optional text_input questions only and rounds it to the decimal places of the shop currency. question_id is the ID of a question the listing has: Etsy changes it when the question changes. product.add does not use question_id and returns an error when it is not a positive integer. In product.update a question without question_id, or with a question_id the listing no longer has, is matched with the question of the listing that has the same question_text and question_type, when the listing and the request each have only one such question, and otherwise with a question of the listing that has the same values in all the fields but question_id and add_on_price; a matched question passed without add_on_price keeps its price, and add_on_price null removes the price. An empty array in product.update turns off the personalization of the listing.
      *
      * @return self
      */
@@ -3623,9 +3585,6 @@ class ProductUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if ((count($personalization_questions) > 5)) {
             throw new \InvalidArgumentException('invalid value for $personalization_questions when calling ProductUpdate., number of items must be less than or equal to 5.');
-        }
-        if ((count($personalization_questions) < 1)) {
-            throw new \InvalidArgumentException('invalid length for $personalization_questions when calling ProductUpdate., number of items must be greater than or equal to 1.');
         }
         $this->container['personalization_questions'] = $personalization_questions;
 

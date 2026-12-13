@@ -324,6 +324,24 @@ class ProductVariantAddBatchPayloadInnerTest extends TestCase
     }
 
     /**
+     * Test attribute "min_order_quantity"
+     */
+    public function testPropertyMinOrderQuantity()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "max_order_quantity"
+     */
+    public function testPropertyMaxOrderQuantity()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "in_stock"
      */
     public function testPropertyInStock()

@@ -183,7 +183,6 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         'vendor_id' => 'string',
         'shop_section_id' => 'int',
         'return_policy_id' => 'int',
-        'personalization_details' => '\OpenAPI\Client\Model\ProductAddPersonalizationDetails',
         'personalization_questions' => '\OpenAPI\Client\Model\ProductAddPersonalizationQuestionsInner[]',
         'manufacturer_ids' => 'string',
         'responsible_person_ids' => 'string',
@@ -327,7 +326,6 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         'vendor_id' => null,
         'shop_section_id' => null,
         'return_policy_id' => null,
-        'personalization_details' => null,
         'personalization_questions' => null,
         'manufacturer_ids' => null,
         'responsible_person_ids' => null,
@@ -469,7 +467,6 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         'vendor_id' => false,
         'shop_section_id' => false,
         'return_policy_id' => false,
-        'personalization_details' => false,
         'personalization_questions' => false,
         'manufacturer_ids' => false,
         'responsible_person_ids' => false,
@@ -691,7 +688,6 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         'vendor_id' => 'vendor_id',
         'shop_section_id' => 'shop_section_id',
         'return_policy_id' => 'return_policy_id',
-        'personalization_details' => 'personalization_details',
         'personalization_questions' => 'personalization_questions',
         'manufacturer_ids' => 'manufacturer_ids',
         'responsible_person_ids' => 'responsible_person_ids',
@@ -833,7 +829,6 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         'vendor_id' => 'setVendorId',
         'shop_section_id' => 'setShopSectionId',
         'return_policy_id' => 'setReturnPolicyId',
-        'personalization_details' => 'setPersonalizationDetails',
         'personalization_questions' => 'setPersonalizationQuestions',
         'manufacturer_ids' => 'setManufacturerIds',
         'responsible_person_ids' => 'setResponsiblePersonIds',
@@ -975,7 +970,6 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         'vendor_id' => 'getVendorId',
         'shop_section_id' => 'getShopSectionId',
         'return_policy_id' => 'getReturnPolicyId',
-        'personalization_details' => 'getPersonalizationDetails',
         'personalization_questions' => 'getPersonalizationQuestions',
         'manufacturer_ids' => 'getManufacturerIds',
         'responsible_person_ids' => 'getResponsiblePersonIds',
@@ -1168,7 +1162,6 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('vendor_id', $data ?? [], null);
         $this->setIfExists('shop_section_id', $data ?? [], null);
         $this->setIfExists('return_policy_id', $data ?? [], null);
-        $this->setIfExists('personalization_details', $data ?? [], null);
         $this->setIfExists('personalization_questions', $data ?? [], null);
         $this->setIfExists('manufacturer_ids', $data ?? [], null);
         $this->setIfExists('responsible_person_ids', $data ?? [], null);
@@ -1220,10 +1213,6 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if (!is_null($this->container['personalization_questions']) && (count($this->container['personalization_questions']) > 5)) {
             $invalidProperties[] = "invalid value for 'personalization_questions', number of items must be less than or equal to 5.";
-        }
-
-        if (!is_null($this->container['personalization_questions']) && (count($this->container['personalization_questions']) < 1)) {
-            $invalidProperties[] = "invalid value for 'personalization_questions', number of items must be greater than or equal to 1.";
         }
 
         return $invalidProperties;
@@ -1848,7 +1837,7 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets special_price
      *
-     * @param float|null $special_price Defines product's model that has to be added
+     * @param float|null $special_price Defines product's special price that has to be added
      *
      * @return self
      */
@@ -4617,33 +4606,6 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets personalization_details
-     *
-     * @return \OpenAPI\Client\Model\ProductAddPersonalizationDetails|null
-     */
-    public function getPersonalizationDetails()
-    {
-        return $this->container['personalization_details'];
-    }
-
-    /**
-     * Sets personalization_details
-     *
-     * @param \OpenAPI\Client\Model\ProductAddPersonalizationDetails|null $personalization_details personalization_details
-     *
-     * @return self
-     */
-    public function setPersonalizationDetails($personalization_details)
-    {
-        if (is_null($personalization_details)) {
-            throw new \InvalidArgumentException('non-nullable personalization_details cannot be null');
-        }
-        $this->container['personalization_details'] = $personalization_details;
-
-        return $this;
-    }
-
-    /**
      * Gets personalization_questions
      *
      * @return \OpenAPI\Client\Model\ProductAddPersonalizationQuestionsInner[]|null
@@ -4656,7 +4618,7 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets personalization_questions
      *
-     * @param \OpenAPI\Client\Model\ProductAddPersonalizationQuestionsInner[]|null $personalization_questions Defines personalization questions for the listing as an array of question objects. Each question object supports the following fields: question_id (integer, nullable), question_text (string, 1-45 chars), instructions (string, nullable), question_type (string), required (boolean), max_allowed_characters (integer, nullable), max_allowed_files (integer, nullable), options (array, nullable). Cannot be used together with <strong>personalization_details</strong>.
+     * @param \OpenAPI\Client\Model\ProductAddPersonalizationQuestionsInner[]|null $personalization_questions Defines personalization questions for the listing as an array of question objects. Each question object supports the following fields: question_id (integer, nullable), question_text (string, 1-45 chars), instructions (string, 1-120 chars, nullable), question_type (string), required (boolean), max_allowed_characters (integer, nullable), max_allowed_files (integer, nullable), options (array, nullable), add_on_price (number, nullable). add_on_price is the price the buyer pays for the answer, in the shop currency, within the limits Etsy sets for it; Etsy accepts it on optional text_input questions only and rounds it to the decimal places of the shop currency. question_id is the ID of a question the listing has: Etsy changes it when the question changes. product.add does not use question_id and returns an error when it is not a positive integer. In product.update a question without question_id, or with a question_id the listing no longer has, is matched with the question of the listing that has the same question_text and question_type, when the listing and the request each have only one such question, and otherwise with a question of the listing that has the same values in all the fields but question_id and add_on_price; a matched question passed without add_on_price keeps its price, and add_on_price null removes the price. An empty array in product.update turns off the personalization of the listing.
      *
      * @return self
      */
@@ -4668,9 +4630,6 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if ((count($personalization_questions) > 5)) {
             throw new \InvalidArgumentException('invalid value for $personalization_questions when calling ProductAdd., number of items must be less than or equal to 5.');
-        }
-        if ((count($personalization_questions) < 1)) {
-            throw new \InvalidArgumentException('invalid length for $personalization_questions when calling ProductAdd., number of items must be greater than or equal to 1.');
         }
         $this->container['personalization_questions'] = $personalization_questions;
 

@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **price** | **float** | Defines new product&#39;s variant price | [optional]
 **old_price** | **float** | Defines product&#39;s old price | [optional]
 **cost_price** | **float** | Defines new product&#39;s cost price | [optional]
-**special_price** | **float** | Specifies variant&#39;s model that has to be added | [optional]
+**special_price** | **float** | Defines new product&#39;s variant special price | [optional]
 **sprice_create** | **string** | Defines the date of special price creation | [optional]
 **sprice_modified** | **string** | Defines the date of special price modification | [optional]
 **sprice_expire** | **string** | Defines the term of special price offer duration | [optional]

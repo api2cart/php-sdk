@@ -91,7 +91,7 @@ class ProductAddPersonalizationQuestionsInner implements ModelInterface, ArrayAc
       */
     protected static array $openAPINullables = [
         'question_text' => false,
-        'instructions' => false,
+        'instructions' => true,
         'question_type' => false,
         'required' => false,
         'max_allowed_characters' => true,
@@ -463,12 +463,19 @@ class ProductAddPersonalizationQuestionsInner implements ModelInterface, ArrayAc
     public function setInstructions($instructions)
     {
         if (is_null($instructions)) {
-            throw new \InvalidArgumentException('non-nullable instructions cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'instructions');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('instructions', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-        if ((mb_strlen($instructions) > 120)) {
+        if (!is_null($instructions) && (mb_strlen($instructions) > 120)) {
             throw new \InvalidArgumentException('invalid length for $instructions when calling ProductAddPersonalizationQuestionsInner., must be smaller than or equal to 120.');
         }
-        if ((mb_strlen($instructions) < 1)) {
+        if (!is_null($instructions) && (mb_strlen($instructions) < 1)) {
             throw new \InvalidArgumentException('invalid length for $instructions when calling ProductAddPersonalizationQuestionsInner., must be bigger than or equal to 1.');
         }
 

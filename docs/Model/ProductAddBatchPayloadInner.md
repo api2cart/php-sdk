@@ -30,6 +30,8 @@ Name | Type | Description | Notes
 **best_offer** | **float** |  | [optional]
 **quantity** | **float** |  | [optional]
 **manage_stock** | **bool** |  | [optional]
+**min_order_quantity** | **int** |  | [optional]
+**max_order_quantity** | **int** |  | [optional]
 **product_type** | **string** |  | [optional]
 **marketplace_item_properties** | **object** |  | [optional]
 **specifics** | **object** |  | [optional]

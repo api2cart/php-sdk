@@ -86,6 +86,8 @@ class ProductVariantUpdate implements ModelInterface, ArrayAccess, \JsonSerializ
         'quantity' => 'float',
         'increase_quantity' => 'float',
         'reduce_quantity' => 'float',
+        'min_order_quantity' => 'float',
+        'max_order_quantity' => 'float',
         'prices_inc_tax' => 'bool',
         'price' => 'float',
         'special_price' => 'float',
@@ -157,6 +159,8 @@ class ProductVariantUpdate implements ModelInterface, ArrayAccess, \JsonSerializ
         'quantity' => null,
         'increase_quantity' => null,
         'reduce_quantity' => null,
+        'min_order_quantity' => null,
+        'max_order_quantity' => null,
         'prices_inc_tax' => null,
         'price' => null,
         'special_price' => null,
@@ -226,6 +230,8 @@ class ProductVariantUpdate implements ModelInterface, ArrayAccess, \JsonSerializ
         'quantity' => false,
         'increase_quantity' => false,
         'reduce_quantity' => false,
+        'min_order_quantity' => false,
+        'max_order_quantity' => false,
         'prices_inc_tax' => false,
         'price' => false,
         'special_price' => false,
@@ -375,6 +381,8 @@ class ProductVariantUpdate implements ModelInterface, ArrayAccess, \JsonSerializ
         'quantity' => 'quantity',
         'increase_quantity' => 'increase_quantity',
         'reduce_quantity' => 'reduce_quantity',
+        'min_order_quantity' => 'min_order_quantity',
+        'max_order_quantity' => 'max_order_quantity',
         'prices_inc_tax' => 'prices_inc_tax',
         'price' => 'price',
         'special_price' => 'special_price',
@@ -444,6 +452,8 @@ class ProductVariantUpdate implements ModelInterface, ArrayAccess, \JsonSerializ
         'quantity' => 'setQuantity',
         'increase_quantity' => 'setIncreaseQuantity',
         'reduce_quantity' => 'setReduceQuantity',
+        'min_order_quantity' => 'setMinOrderQuantity',
+        'max_order_quantity' => 'setMaxOrderQuantity',
         'prices_inc_tax' => 'setPricesIncTax',
         'price' => 'setPrice',
         'special_price' => 'setSpecialPrice',
@@ -513,6 +523,8 @@ class ProductVariantUpdate implements ModelInterface, ArrayAccess, \JsonSerializ
         'quantity' => 'getQuantity',
         'increase_quantity' => 'getIncreaseQuantity',
         'reduce_quantity' => 'getReduceQuantity',
+        'min_order_quantity' => 'getMinOrderQuantity',
+        'max_order_quantity' => 'getMaxOrderQuantity',
         'prices_inc_tax' => 'getPricesIncTax',
         'price' => 'getPrice',
         'special_price' => 'getSpecialPrice',
@@ -633,6 +645,8 @@ class ProductVariantUpdate implements ModelInterface, ArrayAccess, \JsonSerializ
         $this->setIfExists('quantity', $data ?? [], null);
         $this->setIfExists('increase_quantity', $data ?? [], 0);
         $this->setIfExists('reduce_quantity', $data ?? [], 0);
+        $this->setIfExists('min_order_quantity', $data ?? [], null);
+        $this->setIfExists('max_order_quantity', $data ?? [], null);
         $this->setIfExists('prices_inc_tax', $data ?? [], false);
         $this->setIfExists('price', $data ?? [], null);
         $this->setIfExists('special_price', $data ?? [], null);
@@ -1462,6 +1476,60 @@ class ProductVariantUpdate implements ModelInterface, ArrayAccess, \JsonSerializ
             throw new \InvalidArgumentException('non-nullable reduce_quantity cannot be null');
         }
         $this->container['reduce_quantity'] = $reduce_quantity;
+
+        return $this;
+    }
+
+    /**
+     * Gets min_order_quantity
+     *
+     * @return float|null
+     */
+    public function getMinOrderQuantity()
+    {
+        return $this->container['min_order_quantity'];
+    }
+
+    /**
+     * Sets min_order_quantity
+     *
+     * @param float|null $min_order_quantity The minimum quantity an order must contain, to be eligible to purchase this product.
+     *
+     * @return self
+     */
+    public function setMinOrderQuantity($min_order_quantity)
+    {
+        if (is_null($min_order_quantity)) {
+            throw new \InvalidArgumentException('non-nullable min_order_quantity cannot be null');
+        }
+        $this->container['min_order_quantity'] = $min_order_quantity;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_order_quantity
+     *
+     * @return float|null
+     */
+    public function getMaxOrderQuantity()
+    {
+        return $this->container['max_order_quantity'];
+    }
+
+    /**
+     * Sets max_order_quantity
+     *
+     * @param float|null $max_order_quantity The maximum quantity an order can contain when purchasing the product.
+     *
+     * @return self
+     */
+    public function setMaxOrderQuantity($max_order_quantity)
+    {
+        if (is_null($max_order_quantity)) {
+            throw new \InvalidArgumentException('non-nullable max_order_quantity cannot be null');
+        }
+        $this->container['max_order_quantity'] = $max_order_quantity;
 
         return $this;
     }

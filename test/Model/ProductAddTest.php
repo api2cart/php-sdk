@@ -1206,15 +1206,6 @@ class ProductAddTest extends TestCase
     }
 
     /**
-     * Test attribute "personalization_details"
-     */
-    public function testPropertyPersonalizationDetails()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "personalization_questions"
      */
     public function testPropertyPersonalizationQuestions()

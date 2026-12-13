@@ -84,6 +84,8 @@ class ProductAddBatchPayloadInner implements ModelInterface, ArrayAccess, \JsonS
         'best_offer' => 'float',
         'quantity' => 'float',
         'manage_stock' => 'bool',
+        'min_order_quantity' => 'int',
+        'max_order_quantity' => 'int',
         'product_type' => 'string',
         'marketplace_item_properties' => 'object',
         'specifics' => 'object',
@@ -168,6 +170,8 @@ class ProductAddBatchPayloadInner implements ModelInterface, ArrayAccess, \JsonS
         'best_offer' => null,
         'quantity' => null,
         'manage_stock' => null,
+        'min_order_quantity' => null,
+        'max_order_quantity' => null,
         'product_type' => null,
         'marketplace_item_properties' => null,
         'specifics' => null,
@@ -250,6 +254,8 @@ class ProductAddBatchPayloadInner implements ModelInterface, ArrayAccess, \JsonS
         'best_offer' => false,
         'quantity' => false,
         'manage_stock' => false,
+        'min_order_quantity' => false,
+        'max_order_quantity' => false,
         'product_type' => false,
         'marketplace_item_properties' => false,
         'specifics' => false,
@@ -412,6 +418,8 @@ class ProductAddBatchPayloadInner implements ModelInterface, ArrayAccess, \JsonS
         'best_offer' => 'best_offer',
         'quantity' => 'quantity',
         'manage_stock' => 'manage_stock',
+        'min_order_quantity' => 'min_order_quantity',
+        'max_order_quantity' => 'max_order_quantity',
         'product_type' => 'product_type',
         'marketplace_item_properties' => 'marketplace_item_properties',
         'specifics' => 'specifics',
@@ -494,6 +502,8 @@ class ProductAddBatchPayloadInner implements ModelInterface, ArrayAccess, \JsonS
         'best_offer' => 'setBestOffer',
         'quantity' => 'setQuantity',
         'manage_stock' => 'setManageStock',
+        'min_order_quantity' => 'setMinOrderQuantity',
+        'max_order_quantity' => 'setMaxOrderQuantity',
         'product_type' => 'setProductType',
         'marketplace_item_properties' => 'setMarketplaceItemProperties',
         'specifics' => 'setSpecifics',
@@ -576,6 +586,8 @@ class ProductAddBatchPayloadInner implements ModelInterface, ArrayAccess, \JsonS
         'best_offer' => 'getBestOffer',
         'quantity' => 'getQuantity',
         'manage_stock' => 'getManageStock',
+        'min_order_quantity' => 'getMinOrderQuantity',
+        'max_order_quantity' => 'getMaxOrderQuantity',
         'product_type' => 'getProductType',
         'marketplace_item_properties' => 'getMarketplaceItemProperties',
         'specifics' => 'getSpecifics',
@@ -709,6 +721,8 @@ class ProductAddBatchPayloadInner implements ModelInterface, ArrayAccess, \JsonS
         $this->setIfExists('best_offer', $data ?? [], null);
         $this->setIfExists('quantity', $data ?? [], null);
         $this->setIfExists('manage_stock', $data ?? [], null);
+        $this->setIfExists('min_order_quantity', $data ?? [], null);
+        $this->setIfExists('max_order_quantity', $data ?? [], null);
         $this->setIfExists('product_type', $data ?? [], null);
         $this->setIfExists('marketplace_item_properties', $data ?? [], null);
         $this->setIfExists('specifics', $data ?? [], null);
@@ -1539,6 +1553,60 @@ class ProductAddBatchPayloadInner implements ModelInterface, ArrayAccess, \JsonS
             throw new \InvalidArgumentException('non-nullable manage_stock cannot be null');
         }
         $this->container['manage_stock'] = $manage_stock;
+
+        return $this;
+    }
+
+    /**
+     * Gets min_order_quantity
+     *
+     * @return int|null
+     */
+    public function getMinOrderQuantity()
+    {
+        return $this->container['min_order_quantity'];
+    }
+
+    /**
+     * Sets min_order_quantity
+     *
+     * @param int|null $min_order_quantity min_order_quantity
+     *
+     * @return self
+     */
+    public function setMinOrderQuantity($min_order_quantity)
+    {
+        if (is_null($min_order_quantity)) {
+            throw new \InvalidArgumentException('non-nullable min_order_quantity cannot be null');
+        }
+        $this->container['min_order_quantity'] = $min_order_quantity;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_order_quantity
+     *
+     * @return int|null
+     */
+    public function getMaxOrderQuantity()
+    {
+        return $this->container['max_order_quantity'];
+    }
+
+    /**
+     * Sets max_order_quantity
+     *
+     * @param int|null $max_order_quantity max_order_quantity
+     *
+     * @return self
+     */
+    public function setMaxOrderQuantity($max_order_quantity)
+    {
+        if (is_null($max_order_quantity)) {
+            throw new \InvalidArgumentException('non-nullable max_order_quantity cannot be null');
+        }
+        $this->container['max_order_quantity'] = $max_order_quantity;
 
         return $this;
     }
