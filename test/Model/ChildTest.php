@@ -387,6 +387,15 @@ class ChildTest extends TestCase
     }
 
     /**
+     * Test attribute "max_quantity"
+     */
+    public function testPropertyMaxQuantity()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "low_stock_threshold"
      */
     public function testPropertyLowStockThreshold()

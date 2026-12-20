@@ -1837,7 +1837,7 @@ class ProductAdd implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets special_price
      *
-     * @param float|null $special_price Defines product's special price that has to be added
+     * @param float|null $special_price Defines product's special price that has to be added.<br/>On Squarespace, 0 and a value that rounds to 0 at the precision of the store currency are skipped with a warning
      *
      * @return self
      */

@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 **stores_ids** | **string** | Assign product to the stores that is specified by comma-separated stores&#39; id | [optional]
 **lang_id** | **string** | Language id | [optional]
 **old_price** | **float** | Defines product&#39;s old price | [optional]
-**special_price** | **float** | Defines product&#39;s special price that has to be added | [optional]
+**special_price** | **float** | Defines product&#39;s special price that has to be added.&lt;br/&gt;On Squarespace, 0 and a value that rounds to 0 at the precision of the store currency are skipped with a warning | [optional]
 **wholesale_price** | **float** | This parameter is deprecated. Please use the &lt;strong&gt;old_price&lt;/strong&gt; parameter instead. | [optional]
 **cost_price** | **float** | Defines new product&#39;s cost price | [optional]
 **fixed_cost_shipping_price** | **float** | Specifies product&#39;s fixed cost shipping price | [optional]

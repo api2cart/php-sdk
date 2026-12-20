@@ -909,6 +909,15 @@ class AccountCartAddTest extends TestCase
     }
 
     /**
+     * Test attribute "shopify_refresh_token"
+     */
+    public function testPropertyShopifyRefreshToken()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "shopify_api_key"
      */
     public function testPropertyShopifyApiKey()

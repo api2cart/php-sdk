@@ -150,6 +150,7 @@ class AccountCartAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         'shopline_shared_secret' => 'string',
         'shopify_access_token' => 'string',
         'shopify_client_id' => 'string',
+        'shopify_refresh_token' => 'string',
         'shopify_api_key' => 'string',
         'shopify_api_password' => 'string',
         'shopify_shared_secret' => 'string',
@@ -348,6 +349,7 @@ class AccountCartAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         'shopline_shared_secret' => null,
         'shopify_access_token' => null,
         'shopify_client_id' => null,
+        'shopify_refresh_token' => null,
         'shopify_api_key' => null,
         'shopify_api_password' => null,
         'shopify_shared_secret' => null,
@@ -544,6 +546,7 @@ class AccountCartAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         'shopline_shared_secret' => false,
         'shopify_access_token' => false,
         'shopify_client_id' => false,
+        'shopify_refresh_token' => false,
         'shopify_api_key' => false,
         'shopify_api_password' => false,
         'shopify_shared_secret' => false,
@@ -820,6 +823,7 @@ class AccountCartAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         'shopline_shared_secret' => 'shopline_shared_secret',
         'shopify_access_token' => 'shopify_access_token',
         'shopify_client_id' => 'shopify_client_id',
+        'shopify_refresh_token' => 'shopify_refresh_token',
         'shopify_api_key' => 'shopify_api_key',
         'shopify_api_password' => 'shopify_api_password',
         'shopify_shared_secret' => 'shopify_shared_secret',
@@ -1016,6 +1020,7 @@ class AccountCartAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         'shopline_shared_secret' => 'setShoplineSharedSecret',
         'shopify_access_token' => 'setShopifyAccessToken',
         'shopify_client_id' => 'setShopifyClientId',
+        'shopify_refresh_token' => 'setShopifyRefreshToken',
         'shopify_api_key' => 'setShopifyApiKey',
         'shopify_api_password' => 'setShopifyApiPassword',
         'shopify_shared_secret' => 'setShopifySharedSecret',
@@ -1212,6 +1217,7 @@ class AccountCartAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         'shopline_shared_secret' => 'getShoplineSharedSecret',
         'shopify_access_token' => 'getShopifyAccessToken',
         'shopify_client_id' => 'getShopifyClientId',
+        'shopify_refresh_token' => 'getShopifyRefreshToken',
         'shopify_api_key' => 'getShopifyApiKey',
         'shopify_api_password' => 'getShopifyApiPassword',
         'shopify_shared_secret' => 'getShopifySharedSecret',
@@ -1610,6 +1616,7 @@ class AccountCartAdd implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('shopline_shared_secret', $data ?? [], null);
         $this->setIfExists('shopify_access_token', $data ?? [], null);
         $this->setIfExists('shopify_client_id', $data ?? [], null);
+        $this->setIfExists('shopify_refresh_token', $data ?? [], null);
         $this->setIfExists('shopify_api_key', $data ?? [], null);
         $this->setIfExists('shopify_api_password', $data ?? [], null);
         $this->setIfExists('shopify_shared_secret', $data ?? [], null);
@@ -4256,6 +4263,33 @@ class AccountCartAdd implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable shopify_client_id cannot be null');
         }
         $this->container['shopify_client_id'] = $shopify_client_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets shopify_refresh_token
+     *
+     * @return string|null
+     */
+    public function getShopifyRefreshToken()
+    {
+        return $this->container['shopify_refresh_token'];
+    }
+
+    /**
+     * Sets shopify_refresh_token
+     *
+     * @param string|null $shopify_refresh_token Shopify refresh token of an expiring offline access token. API2Cart renews the token pair itself, so the pair must not be used or refreshed elsewhere once it is passed. When the app receives a new pair, pass it with account.config.update
+     *
+     * @return self
+     */
+    public function setShopifyRefreshToken($shopify_refresh_token)
+    {
+        if (is_null($shopify_refresh_token)) {
+            throw new \InvalidArgumentException('non-nullable shopify_refresh_token cannot be null');
+        }
+        $this->container['shopify_refresh_token'] = $shopify_refresh_token;
 
         return $this;
     }

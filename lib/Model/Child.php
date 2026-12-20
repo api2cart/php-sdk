@@ -92,6 +92,7 @@ class Child implements ModelInterface, ArrayAccess, \JsonSerializable
         'inventory_level' => 'float',
         'inventory' => '\OpenAPI\Client\Model\ProductInventory[]',
         'min_quantity' => 'float',
+        'max_quantity' => 'float',
         'low_stock_threshold' => 'float',
         'default_qty_in_pack' => 'float',
         'is_qty_in_pack_fixed' => 'bool',
@@ -152,6 +153,7 @@ class Child implements ModelInterface, ArrayAccess, \JsonSerializable
         'inventory_level' => null,
         'inventory' => null,
         'min_quantity' => null,
+        'max_quantity' => null,
         'low_stock_threshold' => null,
         'default_qty_in_pack' => null,
         'is_qty_in_pack_fixed' => null,
@@ -210,6 +212,7 @@ class Child implements ModelInterface, ArrayAccess, \JsonSerializable
         'inventory_level' => true,
         'inventory' => false,
         'min_quantity' => true,
+        'max_quantity' => true,
         'low_stock_threshold' => true,
         'default_qty_in_pack' => true,
         'is_qty_in_pack_fixed' => true,
@@ -348,6 +351,7 @@ class Child implements ModelInterface, ArrayAccess, \JsonSerializable
         'inventory_level' => 'inventory_level',
         'inventory' => 'inventory',
         'min_quantity' => 'min_quantity',
+        'max_quantity' => 'max_quantity',
         'low_stock_threshold' => 'low_stock_threshold',
         'default_qty_in_pack' => 'default_qty_in_pack',
         'is_qty_in_pack_fixed' => 'is_qty_in_pack_fixed',
@@ -406,6 +410,7 @@ class Child implements ModelInterface, ArrayAccess, \JsonSerializable
         'inventory_level' => 'setInventoryLevel',
         'inventory' => 'setInventory',
         'min_quantity' => 'setMinQuantity',
+        'max_quantity' => 'setMaxQuantity',
         'low_stock_threshold' => 'setLowStockThreshold',
         'default_qty_in_pack' => 'setDefaultQtyInPack',
         'is_qty_in_pack_fixed' => 'setIsQtyInPackFixed',
@@ -464,6 +469,7 @@ class Child implements ModelInterface, ArrayAccess, \JsonSerializable
         'inventory_level' => 'getInventoryLevel',
         'inventory' => 'getInventory',
         'min_quantity' => 'getMinQuantity',
+        'max_quantity' => 'getMaxQuantity',
         'low_stock_threshold' => 'getLowStockThreshold',
         'default_qty_in_pack' => 'getDefaultQtyInPack',
         'is_qty_in_pack_fixed' => 'getIsQtyInPackFixed',
@@ -573,6 +579,7 @@ class Child implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('inventory_level', $data ?? [], null);
         $this->setIfExists('inventory', $data ?? [], null);
         $this->setIfExists('min_quantity', $data ?? [], null);
+        $this->setIfExists('max_quantity', $data ?? [], null);
         $this->setIfExists('low_stock_threshold', $data ?? [], null);
         $this->setIfExists('default_qty_in_pack', $data ?? [], null);
         $this->setIfExists('is_qty_in_pack_fixed', $data ?? [], null);
@@ -1743,6 +1750,40 @@ class Child implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['min_quantity'] = $min_quantity;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_quantity
+     *
+     * @return float|null
+     */
+    public function getMaxQuantity()
+    {
+        return $this->container['max_quantity'];
+    }
+
+    /**
+     * Sets max_quantity
+     *
+     * @param float|null $max_quantity max_quantity
+     *
+     * @return self
+     */
+    public function setMaxQuantity($max_quantity)
+    {
+        if (is_null($max_quantity)) {
+            array_push($this->openAPINullablesSetToNull, 'max_quantity');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('max_quantity', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['max_quantity'] = $max_quantity;
 
         return $this;
     }

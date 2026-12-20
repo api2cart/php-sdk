@@ -12,6 +12,7 @@ All URIs are relative to https://api.api2cart.local.com/v1.1, except if the oper
 | [**orderFulfillmentStatusList()**](OrderApi.md#orderFulfillmentStatusList) | **GET** /order.fulfillment_status.list.json | order.fulfillment_status.list |
 | [**orderInfo()**](OrderApi.md#orderInfo) | **GET** /order.info.json | order.info |
 | [**orderInvoiceAdd()**](OrderApi.md#orderInvoiceAdd) | **POST** /order.invoice.add.json | order.invoice.add |
+| [**orderInvoiceDelete()**](OrderApi.md#orderInvoiceDelete) | **DELETE** /order.invoice.delete.json | order.invoice.delete |
 | [**orderInvoiceList()**](OrderApi.md#orderInvoiceList) | **GET** /order.invoice.list.json | order.invoice.list |
 | [**orderList()**](OrderApi.md#orderList) | **GET** /order.list.json | order.list |
 | [**orderPreestimateShippingList()**](OrderApi.md#orderPreestimateShippingList) | **POST** /order.preestimate_shipping.list.json | order.preestimate_shipping.list |
@@ -648,6 +649,77 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `orderInvoiceDelete()`
+
+```php
+orderInvoiceDelete($id, $order_id, $store_id): \OpenAPI\Client\Model\AttributeValueDelete200Response
+```
+
+order.invoice.delete
+
+Delete an invoice of the order, the one order.invoice.list gives. Only what the store itself allows to delete is deleted: what the method deletes on a platform and when the store refuses it are given in the description of the method for that platform.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: StoreKeyAuth
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-store-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-store-key', 'Bearer');
+
+// Configure API key authorization: ApiKeyAuth
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\OrderApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 10; // string | Defines the invoice to delete, specified by the id order.invoice.list gives
+$order_id = 25; // string | Defines the order of the invoice
+$store_id = 1; // string | Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to
+
+try {
+    $result = $apiInstance->orderInvoiceDelete($id, $order_id, $store_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling OrderApi->orderInvoiceDelete: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| Defines the invoice to delete, specified by the id order.invoice.list gives | |
+| **order_id** | **string**| Defines the order of the invoice | |
+| **store_id** | **string**| Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to | [optional] |
+
+### Return type
+
+[**\OpenAPI\Client\Model\AttributeValueDelete200Response**](../Model/AttributeValueDelete200Response.md)
+
+### Authorization
+
+[StoreKeyAuth](../../README.md#StoreKeyAuth), [ApiKeyAuth](../../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

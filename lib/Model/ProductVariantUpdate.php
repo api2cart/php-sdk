@@ -1601,7 +1601,7 @@ class ProductVariantUpdate implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets special_price
      *
-     * @param float|null $special_price Defines new product's variant special price
+     * @param float|null $special_price Defines new product's variant special price.<br/>On Squarespace, 0 sets a sale price of 0 on a variant that is on sale and is skipped with a warning on a variant that is not on sale; null removes the special price
      *
      * @return self
      */

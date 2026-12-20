@@ -36,7 +36,7 @@ Name | Type | Description | Notes
 **max_order_quantity** | **float** | The maximum quantity an order can contain when purchasing the product. | [optional]
 **prices_inc_tax** | **bool** | Indicates whether prices include tax. | [optional] [default to false]
 **price** | **float** | Defines new product&#39;s variant price | [optional]
-**special_price** | **float** | Defines new product&#39;s variant special price | [optional]
+**special_price** | **float** | Defines new product&#39;s variant special price.&lt;br/&gt;On Squarespace, 0 sets a sale price of 0 on a variant that is on sale and is skipped with a warning on a variant that is not on sale; null removes the special price | [optional]
 **retail_price** | **float** | Defines new product&#39;s retail price | [optional]
 **old_price** | **float** | Defines product&#39;s old price | [optional]
 **cost_price** | **float** | Defines new product&#39;s cost price | [optional]

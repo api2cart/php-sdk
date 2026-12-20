@@ -169,6 +169,18 @@ class OrderApiTest extends TestCase
     }
 
     /**
+     * Test case for orderInvoiceDelete
+     *
+     * order.invoice.delete.
+     *
+     */
+    public function testOrderInvoiceDelete()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for orderInvoiceList
      *
      * order.invoice.list.
